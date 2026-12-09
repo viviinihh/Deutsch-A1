@@ -1,0 +1,10 @@
+{
+  "name": "Deutsch Journey — Belajar Bahasa Jerman A1",
+  "short_name": "Deutsch Journey",
+  "start_url": "./#/dashboard",
+  "display": "standalone",
+  "background_color": "#fff8ec",
+  "theme_color": "#2f9e5b",
+  "lang": "id",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,617 @@
+import type { LevelContent } from '../types';
+
+const level: LevelContent = {
+  n: 5,
+  title: ['Personalpronomen, sein & haben', 'Kata Ganti Orang, sein & haben'],
+  icon: '🙋',
+  goal: [
+    'Du benutzt alle Personalpronomen und die Verben „sein“ und „haben“ sicher.',
+    'Kamu memakai semua kata ganti orang serta kata kerja “sein” dan “haben” dengan yakin.',
+  ],
+  topics: [
+    // 1 ─────────────────────────────────────────────────────────────
+    {
+      title: ['ich, du, er, sie, es', 'Kata ganti tunggal: ich, du, er, sie, es'],
+      explain: [
+        ['Personalpronomen ersetzen Personen: ich, du, er, sie und es.', 'Kata ganti orang menggantikan orang: ich (saya), du (kamu), er (dia laki-laki), sie (dia perempuan), es (ia, netral).'],
+        ['„Ich“ schreibt man klein, außer am Satzanfang.', '“ich” ditulis dengan huruf kecil, kecuali di awal kalimat.'],
+        ['Für Männer benutzt man „er“, für Frauen „sie“: „Peter ist hier. Er ist nett.“', 'Untuk pria dipakai “er”, untuk wanita “sie”: “Peter ist hier. Er ist nett.”'],
+        ['„Es“ benutzt man für neutrale Nomen: das Kind → es, das Baby → es.', '“es” dipakai untuk kata benda netral: das Kind → es, das Baby → es.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'Arti', 'Contoh'],
+        speak: [0, 2],
+        rows: [
+          ['ich', 'saya', 'Ich bin Tom.'],
+          ['du', 'kamu', 'Du bist nett.'],
+          ['er', 'dia (laki-laki)', 'Er ist hier.'],
+          ['sie', 'dia (perempuan)', 'Sie ist da.'],
+          ['es', 'ia (netral)', 'Es ist klein.'],
+        ],
+      },
+      vocab: [
+        ['der Junge', 'anak laki-laki'],
+        ['die Nachbarin', 'tetangga (wanita)'],
+        ['der Nachbar', 'tetangga (pria)'],
+        ['nett', 'ramah, baik'],
+        ['lustig', 'lucu'],
+        ['hier', 'di sini'],
+        ['da', 'di sana, di situ'],
+        ['der Mensch', 'manusia, orang'],
+      ],
+      examples: [
+        ['Das ist Peter. Er ist nett.', 'Ini Peter. Dia ramah.'],
+        ['Das ist Lisa. Sie ist lustig.', 'Ini Lisa. Dia lucu.'],
+        ['Das Baby schläft. Es ist müde.', 'Bayinya tidur. Dia lelah.'],
+        ['Ich bin hier.', 'Saya di sini.'],
+        ['Du bist sehr nett.', 'Kamu sangat baik.'],
+        ['Mein Nachbar ist da.', 'Tetanggaku ada di sana.'],
+      ],
+      text: {
+        title: ['Meine Nachbarn', 'Tetangga-tetanggaku'],
+        lines: [
+          ['Links wohnt Herr Ott. Er ist alt und sehr nett.', 'Di sebelah kiri tinggal Pak Ott. Dia sudah tua dan sangat ramah.'],
+          ['Rechts wohnt Frau Kaya. Sie ist jung und lustig.', 'Di sebelah kanan tinggal Bu Kaya. Dia masih muda dan lucu.'],
+          ['Frau Kaya hat ein Baby. Es ist sechs Monate alt.', 'Bu Kaya punya seorang bayi. Bayinya berumur enam bulan.'],
+        ],
+        checks: [
+          ['Herr Ott ist jung.', 'Pak Ott masih muda.', false],
+          ['Das Baby ist sechs Monate alt.', 'Bayinya berumur enam bulan.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Ergänze mit einem Pronomen: „Peter ist nett. ___ ist lustig.“ und „Lisa ist da. ___ ist müde.“', 'Lengkapi dengan kata ganti: “Peter ist nett. ___ ist lustig.” dan “Lisa ist da. ___ ist müde.”'],
+        model: ['Er ist lustig. Sie ist müde.', 'Dia (Peter) lucu. Dia (Lisa) lelah.'],
+        keys: [['er ist lustig'], ['sie ist müde']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Das ist Herr Ott. ___ ist nett.', 'Ini Pak Ott. Dia ramah.'], o: ['Er', 'Sie', 'Es'] },
+        { t: 'mc', q: ['Das ist Frau Kaya. ___ ist jung.', 'Ini Bu Kaya. Dia masih muda.'], o: ['Sie', 'Er', 'Es'] },
+        { t: 'mc', q: ['Das Kind spielt. ___ ist glücklich.', 'Anak itu bermain. Dia senang.'], o: ['Es', 'Er', 'Sie'], e: ['das Kind → es', 'das Kind (netral) → es'] },
+        { t: 'fill', q: ['___ bin Tom.', 'Saya Tom.'], a: ['Ich'] },
+        { t: 'mc', q: ['Wann schreibt man „ich“ groß?', 'Kapan “ich” ditulis dengan huruf besar?'], o: ['nur am Satzanfang', 'immer', 'nie'] },
+      ],
+    },
+    // 2 ─────────────────────────────────────────────────────────────
+    {
+      title: ['wir, ihr, sie, Sie', 'Kata ganti jamak dan sopan: wir, ihr, sie, Sie'],
+      explain: [
+        ['Im Plural gibt es: wir, ihr und sie.', 'Dalam bentuk jamak ada: wir (kami/kita), ihr (kalian), dan sie (mereka).'],
+        ['„Ihr“ benutzt man für mehrere Freunde oder Familienmitglieder.', '“ihr” dipakai untuk beberapa teman atau anggota keluarga (kalian).'],
+        ['„Sie“ mit großem S ist die höfliche Form – für eine oder mehrere Personen.', '“Sie” dengan S besar adalah bentuk sopan — untuk satu atau beberapa orang.'],
+        ['„Sie/sie“ kann also „dia (perempuan)“, „mereka“ oder „Anda“ bedeuten – das Verb hilft.', 'Jadi “sie/Sie” bisa berarti “dia (perempuan)”, “mereka”, atau “Anda” — kata kerjanya membantu membedakan.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'Arti', 'Contoh'],
+        speak: [0, 2],
+        rows: [
+          ['wir', 'kami, kita', 'Wir sind da.'],
+          ['ihr', 'kalian', 'Ihr seid nett.'],
+          ['sie', 'mereka', 'Sie sind müde.'],
+          ['Sie', 'Anda (sopan)', 'Sind Sie Frau Roth?'],
+        ],
+      },
+      vocab: [
+        ['ihr', 'kalian'],
+        ['die Leute', 'orang-orang'],
+        ['die Familie', 'keluarga'],
+        ['die Eltern', 'orang tua'],
+        ['beide', 'keduanya'],
+        ['alle', 'semua (orang)'],
+        ['die Gruppe', 'kelompok'],
+        ['die Gäste', 'para tamu'],
+      ],
+      examples: [
+        ['Wir sind eine Familie.', 'Kami satu keluarga.'],
+        ['Ihr seid sehr nett.', 'Kalian sangat baik.'],
+        ['Meine Eltern sind in Jakarta. Sie sind Lehrer.', 'Orang tuaku di Jakarta. Mereka guru.'],
+        ['Sind Sie Frau Roth?', 'Apakah Anda Bu Roth?'],
+        ['Alle sind da.', 'Semuanya sudah hadir.'],
+        ['Die Gäste kommen um acht.', 'Para tamu datang pukul delapan.'],
+      ],
+      text: {
+        title: ['Ein Klassenfoto', 'Foto kelas'],
+        lines: [
+          ['Das sind wir: die Klasse A1 aus München.', 'Ini kami: kelas A1 dari München.'],
+          ['Links sind Maria und Pedro. Sie kommen aus Spanien.', 'Di kiri ada Maria dan Pedro. Mereka berasal dari Spanyol.'],
+          ['Unsere Lehrerin fragt immer: „Seid ihr müde?“', 'Guru kami selalu bertanya: “Kalian lelah?”'],
+        ],
+        checks: [
+          ['Maria und Pedro kommen aus Spanien.', 'Maria dan Pedro berasal dari Spanyol.', true],
+          ['Die Klasse ist aus Berlin.', 'Kelas itu dari Berlin.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Frag zwei Freunde nach ihrer Herkunft. Dann frag eine Lehrerin höflich.', 'Tanyakan asal dua orang temanmu. Lalu tanyakan dengan sopan kepada seorang guru.'],
+        model: ['Woher kommt ihr? Woher kommen Sie?', 'Kalian dari mana? Anda dari mana?'],
+        keys: [['kommt ihr'], ['kommen sie']],
+        min: 5,
+      },
+      drills: [
+        { t: 'mc', q: ['Tom und ich sind Freunde. ___ wohnen in Köln.', 'Tom dan aku berteman. Kami tinggal di Köln.'], o: ['Wir', 'Ihr', 'Sie'] },
+        { t: 'mc', q: ['Anna und Ben, woher kommt ___?', 'Anna dan Ben, kalian berasal dari mana?'], o: ['ihr', 'wir', 'du'] },
+        { t: 'mc', q: ['Meine Eltern sind alt. ___ sind 70.', 'Orang tuaku sudah tua. Mereka berumur 70.'], o: ['Sie', 'Ihr', 'Wir'] },
+        { t: 'mc', q: ['Welches Pronomen ist höflich?', 'Kata ganti mana yang sopan (formal)?'], o: ['Sie', 'du', 'ihr'] },
+        { t: 'fill', q: ['Herr Roth, sind ___ müde?', 'Pak Roth, apakah Anda lelah?'], a: ['Sie'] },
+      ],
+    },
+    // 3 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Das Verb „sein“', 'Kata kerja “sein”'],
+      explain: [
+        ['„Sein“ ist das wichtigste Verb im Deutschen und ist unregelmäßig.', '“Sein” (adalah, berada) adalah kata kerja terpenting dalam bahasa Jerman dan tidak beraturan.'],
+        ['Man muss alle Formen lernen: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.', 'Semua bentuknya perlu dihafal: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.'],
+        ['Im Indonesischen fehlt oft das Verb: „Saya guru.“ Im Deutschen braucht man „sein“: „Ich bin Lehrer.“', 'Dalam bahasa Indonesia kata kerjanya sering tidak ada: “Saya guru.” Dalam bahasa Jerman wajib ada “sein”: “Ich bin Lehrer.”'],
+        ['Mit „sein“ sagt man auch, wo man ist: „Ich bin zu Hause.“', 'Dengan “sein” juga dinyatakan keberadaan: “Ich bin zu Hause.” (Saya ada di rumah.)'],
+      ],
+      table: {
+        head: ['Kata ganti', 'sein'],
+        rows: [
+          ['ich', 'bin'],
+          ['du', 'bist'],
+          ['er / sie / es', 'ist'],
+          ['wir', 'sind'],
+          ['ihr', 'seid'],
+          ['sie / Sie', 'sind'],
+        ],
+      },
+      vocab: [
+        ['sein', 'adalah, berada'],
+        ['zu Hause', 'di rumah'],
+        ['im Urlaub', 'sedang liburan'],
+        ['glücklich', 'bahagia, senang'],
+        ['traurig', 'sedih'],
+        ['fertig', 'selesai, siap'],
+        ['pünktlich', 'tepat waktu'],
+        ['wieder', 'lagi, kembali'],
+      ],
+      examples: [
+        ['Ich bin zu Hause.', 'Saya ada di rumah.'],
+        ['Du bist sehr pünktlich.', 'Kamu sangat tepat waktu.'],
+        ['Sie ist im Urlaub.', 'Dia sedang liburan.'],
+        ['Wir sind fertig.', 'Kami sudah selesai.'],
+        ['Ihr seid wieder da!', 'Kalian sudah kembali!'],
+        ['Die Kinder sind glücklich.', 'Anak-anak itu bahagia.'],
+      ],
+      text: {
+        title: ['Wo sind alle?', 'Di mana semua orang?'],
+        lines: [
+          ['Es ist Sonntag. Papa ist im Garten.', 'Hari ini Minggu. Ayah ada di kebun.'],
+          ['Mama und Oma sind in der Küche.', 'Ibu dan nenek ada di dapur.'],
+          ['Und ich? Ich bin im Bett – ich bin noch müde!', 'Dan aku? Aku masih di tempat tidur — aku masih mengantuk!'],
+        ],
+        checks: [
+          ['Papa ist in der Küche.', 'Ayah ada di dapur.', false],
+          ['Mama und Oma sind in der Küche.', 'Ibu dan nenek ada di dapur.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib drei kurze Sätze mit „sein“: mit ich, du und wir.', 'Tulis tiga kalimat pendek dengan “sein”: dengan ich, du, dan wir.'],
+        model: ['Ich bin müde. Du bist nett. Wir sind zu Hause.', 'Saya lelah. Kamu baik. Kami di rumah.'],
+        keys: [['ich bin'], ['du bist'], ['wir sind']],
+        min: 6,
+      },
+      drills: [
+        { t: 'fill', q: ['Ich ___ müde.', 'Saya lelah.'], a: ['bin'] },
+        { t: 'fill', q: ['Du ___ sehr nett.', 'Kamu sangat baik.'], a: ['bist'] },
+        { t: 'fill', q: ['Ihr ___ pünktlich.', 'Kalian tepat waktu.'], a: ['seid'], e: ['ihr seid – ohne „n“!', 'ihr seid — tanpa huruf “n”!'] },
+        { t: 'mc', q: ['Wir ___ fertig.', 'Kami sudah selesai.'], o: ['sind', 'seid', 'ist'] },
+        { t: 'mc', q: ['Er ___ im Urlaub.', 'Dia sedang liburan.'], o: ['ist', 'bist', 'sind'] },
+      ],
+    },
+    // 4 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Beschreiben mit „sein“', 'Menggambarkan dengan “sein”'],
+      explain: [
+        ['Mit „sein“ beschreibt man Name, Beruf, Herkunft, Zustand und Ort.', 'Dengan “sein” kita menyatakan nama, profesi, asal, keadaan, dan tempat.'],
+        ['Name und Beruf: „Ich bin Anna. Ich bin Ärztin.“', 'Nama dan profesi: “Ich bin Anna. Ich bin Ärztin.”'],
+        ['Herkunft und Zustand: „Ich bin aus Indonesien. Ich bin gesund.“', 'Asal dan keadaan: “Ich bin aus Indonesien. Ich bin gesund.”'],
+        ['Ort: „Ich bin im Büro.“', 'Tempat: “Ich bin im Büro.”'],
+      ],
+      vocab: [
+        ['gesund', 'sehat'],
+        ['wach', 'terjaga, bangun'],
+        ['nervös', 'gugup'],
+        ['zufrieden', 'puas'],
+        ['allein', 'sendirian'],
+        ['bereit', 'siap'],
+        ['hungrig', 'lapar'],
+        ['durstig', 'haus'],
+      ],
+      examples: [
+        ['Ich bin gesund.', 'Saya sehat.'],
+        ['Bist du nervös?', 'Apakah kamu gugup?'],
+        ['Er ist allein zu Hause.', 'Dia sendirian di rumah.'],
+        ['Wir sind bereit.', 'Kami siap.'],
+        ['Die Kinder sind hungrig.', 'Anak-anak itu lapar.'],
+        ['Sind Sie zufrieden?', 'Apakah Anda puas?'],
+      ],
+      text: {
+        title: ['Vor der Prüfung', 'Sebelum ujian'],
+        lines: [
+          ['Morgen ist die Deutschprüfung.', 'Besok ujian bahasa Jerman.'],
+          ['Sara ist nervös, aber ihr Freund Jonas ist ganz ruhig.', 'Sara gugup, tetapi temannya Jonas sangat tenang.'],
+          ['Jonas sagt: „Du bist gut vorbereitet. Du schaffst das!“', 'Jonas berkata: “Kamu sudah siap dengan baik. Kamu pasti bisa!”'],
+        ],
+        checks: [
+          ['Sara ist nervös.', 'Sara gugup.', true],
+          ['Jonas ist auch sehr nervös.', 'Jonas juga sangat gugup.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Wie geht es dir heute? Schreib zwei Sätze mit „Ich bin …“.', 'Bagaimana keadaanmu hari ini? Tulis dua kalimat dengan “Ich bin …”.'],
+        model: ['Ich bin müde, aber ich bin zufrieden.', 'Saya lelah, tetapi saya puas.'],
+        keys: [['ich bin']],
+        min: 5,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich trinke Wasser. Ich bin ___.', 'Saya minum air. Saya haus.'], o: ['durstig', 'müde', 'allein'] },
+        { t: 'mc', q: ['Sie ist nicht krank. Sie ist ___.', 'Dia tidak sakit. Dia sehat.'], o: ['gesund', 'nervös', 'hungrig'] },
+        { t: 'fill', q: ['___ du bereit? – Ja!', 'Apakah kamu siap? – Ya!'], a: ['Bist'] },
+        { t: 'mc', q: ['Er ist ___ Indonesien.', 'Dia berasal dari Indonesia.'], o: ['aus', 'in', 'nach'] },
+        { t: 'mc', q: ['Wir ___ im Büro.', 'Kami ada di kantor.'], o: ['sind', 'seid', 'bin'] },
+      ],
+    },
+    // 5 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Das Verb „haben“', 'Kata kerja “haben”'],
+      explain: [
+        ['„Haben“ bedeutet „punya“ und ist auch unregelmäßig.', '“Haben” berarti “punya” dan juga tidak beraturan.'],
+        ['Achtung bei du und er: du hast, er hat – ohne „b“.', 'Perhatikan pada du dan er: du hast, er hat — tanpa huruf “b”.'],
+        ['Man fragt: „Hast du …?“ und antwortet: „Ja, ich habe …“', 'Pertanyaannya: “Hast du …?” (Apakah kamu punya …?) dan jawabannya: “Ja, ich habe …”'],
+        ['Nach „haben“ wird „ein“ bei maskulinen Nomen zu „einen“: Ich habe einen Bruder.', 'Setelah “haben”, “ein” untuk kata maskulin menjadi “einen”: Ich habe einen Bruder. (Dibahas lebih lanjut di Level 8.)'],
+      ],
+      table: {
+        head: ['Kata ganti', 'haben'],
+        rows: [
+          ['ich', 'habe'],
+          ['du', 'hast'],
+          ['er / sie / es', 'hat'],
+          ['wir', 'haben'],
+          ['ihr', 'habt'],
+          ['sie / Sie', 'haben'],
+        ],
+      },
+      vocab: [
+        ['haben', 'punya'],
+        ['der Bruder', 'saudara laki-laki'],
+        ['die Schwester', 'saudara perempuan'],
+        ['das Haustier', 'hewan peliharaan'],
+        ['der Termin', 'janji temu'],
+        ['die Frage', 'pertanyaan'],
+        ['der Führerschein', 'SIM'],
+        ['die Erkältung', 'pilek'],
+      ],
+      examples: [
+        ['Ich habe einen Bruder.', 'Saya punya satu saudara laki-laki.'],
+        ['Hast du eine Schwester?', 'Apakah kamu punya saudara perempuan?'],
+        ['Er hat einen Termin.', 'Dia punya janji temu.'],
+        ['Wir haben ein Haustier.', 'Kami punya hewan peliharaan.'],
+        ['Habt ihr eine Frage?', 'Apakah kalian punya pertanyaan?'],
+        ['Sie hat eine Erkältung.', 'Dia sedang pilek.'],
+      ],
+      text: {
+        title: ['Familie Novak', 'Keluarga Novak'],
+        lines: [
+          ['Familie Novak hat zwei Kinder und eine Katze.', 'Keluarga Novak punya dua anak dan seekor kucing.'],
+          ['Der Sohn hat einen Führerschein, aber kein Auto.', 'Putranya punya SIM, tetapi tidak punya mobil.'],
+          ['Die Tochter hat heute einen Termin beim Arzt.', 'Putrinya hari ini ada janji dengan dokter.'],
+        ],
+        checks: [
+          ['Familie Novak hat einen Hund.', 'Keluarga Novak punya seekor anjing.', false],
+          ['Der Sohn hat einen Führerschein.', 'Putranya punya SIM.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib zwei Sätze mit „haben“ über dich.', 'Tulis dua kalimat dengan “haben” tentang dirimu.'],
+        model: ['Ich habe eine Schwester. Ich habe auch eine Katze.', 'Saya punya satu saudara perempuan. Saya juga punya seekor kucing.'],
+        keys: [['ich habe']],
+        min: 6,
+      },
+      drills: [
+        { t: 'fill', q: ['Ich ___ eine Schwester.', 'Saya punya satu saudara perempuan.'], a: ['habe'] },
+        { t: 'fill', q: ['___ du ein Auto?', 'Apakah kamu punya mobil?'], a: ['Hast'] },
+        { t: 'fill', q: ['Er ___ einen Termin.', 'Dia punya janji temu.'], a: ['hat'], e: ['er hat – ohne „b“.', 'er hat — tanpa huruf “b”.'] },
+        { t: 'mc', q: ['Ihr ___ viele Fragen.', 'Kalian punya banyak pertanyaan.'], o: ['habt', 'haben', 'hat'] },
+        { t: 'mc', q: ['Wir ___ ein Haustier.', 'Kami punya hewan peliharaan.'], o: ['haben', 'habt', 'hast'] },
+      ],
+    },
+    // 6 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Hunger, Durst, Zeit', 'Ungkapan dengan “haben”: lapar, haus, waktu'],
+      explain: [
+        ['Viele Ausdrücke benutzen im Deutschen „haben“, im Indonesischen aber ein Adjektiv.', 'Banyak ungkapan dalam bahasa Jerman memakai “haben”, sedangkan bahasa Indonesia memakai kata sifat.'],
+        ['„Ich habe Hunger.“ bedeutet wörtlich „Saya punya lapar“ – also „Saya lapar“.', '“Ich habe Hunger.” secara harfiah “saya punya lapar” — artinya “saya lapar”.'],
+        ['Genauso: Ich habe Durst, Zeit, Angst oder Fieber.', 'Begitu juga: Ich habe Durst (haus), Zeit (punya waktu), Angst (takut), Fieber (demam).'],
+        ['Die Verneinung ist „kein/keine“: Ich habe keine Zeit. Ich habe keinen Hunger.', 'Negasinya memakai “kein/keine”: Ich habe keine Zeit. Ich habe keinen Hunger.'],
+      ],
+      vocab: [
+        ['der Hunger', 'rasa lapar'],
+        ['der Durst', 'rasa haus'],
+        ['Zeit haben', 'punya waktu, sempat'],
+        ['die Angst', 'rasa takut'],
+        ['das Fieber', 'demam'],
+        ['Lust haben', 'ingin, berminat'],
+        ['Kopfschmerzen', 'sakit kepala'],
+        ['Glück haben', 'beruntung'],
+      ],
+      examples: [
+        ['Ich habe Hunger.', 'Saya lapar.'],
+        ['Hast du Durst?', 'Apakah kamu haus?'],
+        ['Wir haben heute keine Zeit.', 'Hari ini kami tidak punya waktu.'],
+        ['Das Kind hat Angst.', 'Anak itu takut.'],
+        ['Er hat Fieber und Kopfschmerzen.', 'Dia demam dan sakit kepala.'],
+        ['Hast du Lust auf Kino?', 'Kamu mau nonton bioskop?'],
+      ],
+      text: {
+        title: ['Ein schlechter Tag', 'Hari yang buruk'],
+        lines: [
+          ['Tim hat heute Kopfschmerzen und Fieber.', 'Hari ini Tim sakit kepala dan demam.'],
+          ['Er hat keinen Hunger, aber er hat großen Durst.', 'Dia tidak lapar, tetapi sangat haus.'],
+          ['Seine Freundin fragt: „Hast du Lust auf Tee?“ – „Ja, gern!“', 'Pacarnya bertanya: “Mau teh?” – “Ya, mau!”'],
+        ],
+        checks: [
+          ['Tim hat Hunger.', 'Tim lapar.', false],
+          ['Tim möchte Tee.', 'Tim ingin teh.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Übersetze: „Saya lapar dan haus.“', 'Terjemahkan ke bahasa Jerman: “Saya lapar dan haus.”'],
+        model: ['Ich habe Hunger und Durst.', 'Saya lapar dan haus.'],
+        keys: [['hunger'], ['durst']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich esse ein Brötchen. Ich habe ___.', 'Saya makan roti. Saya lapar.'], o: ['Hunger', 'Durst', 'Angst'] },
+        { t: 'mc', q: ['Sie trinkt viel Wasser. Sie hat ___.', 'Dia minum banyak air. Dia haus.'], o: ['Durst', 'Hunger', 'Zeit'] },
+        { t: 'fill', q: ['Hast du heute ___? – Nein, ich arbeite.', 'Kamu punya waktu hari ini? – Tidak, aku bekerja.'], a: ['Zeit'] },
+        { t: 'mc', q: ['Wie sagt man „Saya takut“ auf Deutsch?', 'Apa bahasa Jermannya “Saya takut”?'], o: ['Ich habe Angst.', 'Ich bin Angst.', 'Ich habe ängstlich.'], e: ['Angst ist ein Nomen: Ich habe Angst.', '“Angst” adalah kata benda, jadi “Ich habe Angst.”'] },
+        { t: 'mc', q: ['Wir haben ___ Zeit.', 'Kami tidak punya waktu.'], o: ['keine', 'kein', 'nicht'] },
+      ],
+    },
+    // 7 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Adjektive', 'Kata sifat'],
+      explain: [
+        ['Mit „sein“ und einem Adjektiv beschreibt man Personen und Sachen: Das Haus ist groß.', 'Dengan “sein” dan kata sifat kita menggambarkan orang dan benda: Das Haus ist groß.'],
+        ['Nach „sein“ hat das Adjektiv keine Endung: Er ist groß, sie ist groß, es ist groß.', 'Setelah “sein”, kata sifat tidak mendapat akhiran: Er ist groß, sie ist groß, es ist groß.'],
+        ['Lerne Adjektive mit ihrem Gegenteil: groß – klein, neu – alt, jung – alt.', 'Pelajari kata sifat beserta lawan katanya: groß – klein, neu – alt, jung – alt.'],
+        ['Mit „sehr“ und „zu“ macht man es stärker: sehr teuer, zu teuer.', 'Dengan “sehr” (sangat) dan “zu” (terlalu) maknanya lebih kuat: sehr teuer, zu teuer.'],
+      ],
+      table: {
+        head: ['Kata sifat', 'Lawan kata'],
+        rows: [
+          ['groß', 'klein'],
+          ['neu', 'alt'],
+          ['jung', 'alt'],
+          ['schön', 'hässlich'],
+          ['lang', 'kurz'],
+          ['schnell', 'langsam'],
+        ],
+      },
+      vocab: [
+        ['groß', 'besar, tinggi'],
+        ['klein', 'kecil, pendek (badan)'],
+        ['hässlich', 'jelek'],
+        ['lang', 'panjang'],
+        ['kurz', 'pendek (ukuran)'],
+        ['schnell', 'cepat'],
+        ['sehr', 'sangat'],
+        ['zu', 'terlalu'],
+      ],
+      examples: [
+        ['Das Haus ist sehr groß.', 'Rumah itu sangat besar.'],
+        ['Die Hose ist zu kurz.', 'Celana itu terlalu pendek.'],
+        ['Mein Bruder ist klein.', 'Saudara laki-lakiku pendek.'],
+        ['Der Zug ist schnell.', 'Kereta itu cepat.'],
+        ['Die Straße ist lang.', 'Jalan itu panjang.'],
+        ['Das Auto ist nicht hässlich, es ist schön!', 'Mobil itu tidak jelek, mobil itu bagus!'],
+      ],
+      text: {
+        title: ['Zwei Brüder', 'Dua bersaudara'],
+        lines: [
+          ['Max und Leo sind Brüder, aber sie sind sehr verschieden.', 'Max dan Leo bersaudara, tetapi mereka sangat berbeda.'],
+          ['Max ist groß und hat lange Haare. Leo ist klein und hat kurze Haare.', 'Max tinggi dan berambut panjang. Leo pendek dan berambut pendek.'],
+          ['Max ist ruhig, aber Leo ist laut und lustig.', 'Max pendiam, tetapi Leo ramai dan lucu.'],
+        ],
+        checks: [
+          ['Leo hat lange Haare.', 'Leo berambut panjang.', false],
+          ['Max ist groß.', 'Max tinggi.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib das Gegenteil: groß, alt (für ein Haus), schnell.', 'Tulis lawan katanya: groß, alt (untuk rumah), schnell.'],
+        model: ['klein, neu, langsam', 'kecil, baru, lambat'],
+        keys: [['klein'], ['neu'], ['langsam']],
+        min: 3,
+      },
+      drills: [
+        { t: 'mc', q: ['Was ist das Gegenteil von „groß“?', 'Apa lawan kata “groß”?'], o: ['klein', 'lang', 'alt'] },
+        { t: 'mc', q: ['Was ist das Gegenteil von „schnell“?', 'Apa lawan kata “schnell”?'], o: ['langsam', 'kurz', 'leicht'] },
+        { t: 'mc', q: ['Das Auto ist alt. Es ist nicht ___.', 'Mobil itu tua. Mobil itu tidak baru.'], o: ['neu', 'jung', 'groß'], e: ['Sachen sind „alt“ oder „neu“, Menschen „alt“ oder „jung“.', 'Benda bersifat “alt” atau “neu”, manusia “alt” atau “jung”.'] },
+        { t: 'mc', q: ['Der Mann ist alt. Er ist nicht ___.', 'Pria itu tua. Dia tidak muda.'], o: ['jung', 'neu', 'klein'] },
+        { t: 'fill', q: ['Die Hose kostet 300 Euro. Sie ist ___ teuer!', 'Celana itu harganya 300 euro. Terlalu mahal!'], a: ['zu'] },
+      ],
+    },
+    // 8 ─────────────────────────────────────────────────────────────
+    {
+      title: ['nicht oder kein?', 'nicht atau kein?'],
+      explain: [
+        ['„Kein“ verneint Nomen mit „ein“ oder ohne Artikel: Ich habe kein Auto.', '“Kein” menegasikan kata benda yang memakai “ein” atau tanpa artikel: Ich habe kein Auto.'],
+        ['„Nicht“ verneint Verben, Adjektive und Nomen mit der/die/das: Ich bin nicht müde.', '“Nicht” menegasikan kata kerja, kata sifat, dan kata benda dengan der/die/das: Ich bin nicht müde.'],
+        ['„Nicht“ steht oft am Ende oder vor dem Adjektiv: Ich komme nicht. Das ist nicht teuer.', '“Nicht” sering berada di akhir kalimat atau sebelum kata sifat: Ich komme nicht. Das ist nicht teuer.'],
+        ['Merke: kein = bukan/tidak ada (Nomen), nicht = tidak (alles andere).', 'Ingat: kein = bukan/tidak ada (untuk kata benda), nicht = tidak (untuk yang lain).'],
+      ],
+      table: {
+        head: ['Positif', 'Negatif'],
+        rows: [
+          ['Ich habe ein Auto.', 'Ich habe kein Auto.'],
+          ['Ich habe Zeit.', 'Ich habe keine Zeit.'],
+          ['Ich bin müde.', 'Ich bin nicht müde.'],
+          ['Das ist der Bus.', 'Das ist nicht der Bus.'],
+          ['Ich arbeite.', 'Ich arbeite nicht.'],
+        ],
+      },
+      vocab: [
+        ['nie', 'tidak pernah'],
+        ['noch nicht', 'belum'],
+        ['nicht mehr', 'tidak lagi'],
+        ['niemand', 'tidak seorang pun'],
+        ['nichts', 'tidak ada apa-apa'],
+        ['gern', 'suka, dengan senang hati'],
+        ['rauchen', 'merokok'],
+        ['der Bus', 'bus'],
+      ],
+      examples: [
+        ['Ich bin nicht müde.', 'Saya tidak lelah.'],
+        ['Ich habe kein Auto.', 'Saya tidak punya mobil.'],
+        ['Er raucht nicht mehr.', 'Dia tidak merokok lagi.'],
+        ['Das ist nicht mein Bus.', 'Itu bukan busku.'],
+        ['Ich bin noch nicht fertig.', 'Saya belum selesai.'],
+        ['Wir haben keine Kinder.', 'Kami tidak punya anak.'],
+      ],
+      text: {
+        title: ['Leben ohne Auto', 'Hidup tanpa mobil'],
+        lines: [
+          ['Familie Brandt hat kein Auto.', 'Keluarga Brandt tidak punya mobil.'],
+          ['Das ist nicht schlimm, denn die Bushaltestelle ist nicht weit.', 'Itu tidak masalah, karena halte busnya tidak jauh.'],
+          ['Herr Brandt sagt: „Ich vermisse das Auto nicht!“', 'Pak Brandt berkata: “Saya tidak merindukan mobil!”'],
+        ],
+        checks: [
+          ['Familie Brandt hat ein Auto.', 'Keluarga Brandt punya mobil.', false],
+          ['Die Bushaltestelle ist nicht weit.', 'Halte busnya tidak jauh.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Verneine: „Ich bin müde.“ und „Ich habe ein Fahrrad.“', 'Ubah menjadi negatif: “Ich bin müde.” dan “Ich habe ein Fahrrad.”'],
+        model: ['Ich bin nicht müde. Ich habe kein Fahrrad.', 'Saya tidak lelah. Saya tidak punya sepeda.'],
+        keys: [['nicht müde'], ['kein fahrrad']],
+        min: 6,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich habe ___ Zeit.', 'Saya tidak punya waktu.'], o: ['keine', 'nicht', 'kein'], e: ['„Zeit“ ist ein Nomen ohne Artikel → keine Zeit.', '“Zeit” adalah kata benda tanpa artikel → keine Zeit.'] },
+        { t: 'mc', q: ['Das Essen ist ___ gut.', 'Makanannya tidak enak.'], o: ['nicht', 'kein', 'keine'], e: ['„gut“ ist ein Adjektiv → nicht gut.', '“gut” adalah kata sifat → nicht gut.'] },
+        { t: 'mc', q: ['Er arbeitet heute ___.', 'Hari ini dia tidak bekerja.'], o: ['nicht', 'kein', 'keine'] },
+        { t: 'mc', q: ['Das ist ___ Problem.', 'Itu bukan masalah.'], o: ['kein', 'nicht', 'keine'] },
+        { t: 'fill', q: ['Ich bin noch ___ fertig.', 'Saya belum selesai.'], a: ['nicht'] },
+      ],
+    },
+    // 9 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Ja, nein, doch', 'Ja, nein, doch'],
+      explain: [
+        ['Auf Ja/Nein-Fragen antwortet man mit „ja“ oder „nein“: „Bist du müde?“ – „Ja.“', 'Pertanyaan ya/tidak dijawab dengan “ja” atau “nein”: “Kamu lelah?” – “Ya.”'],
+        ['Auf eine negative Frage antwortet man mit „doch“, wenn die Antwort positiv ist.', 'Untuk pertanyaan negatif, jawab dengan “doch” jika jawabannya positif.'],
+        ['„Bist du nicht müde?“ – „Doch, ich bin müde.“', '“Kamu tidak lelah?” – “Lelah kok, saya lelah.”'],
+        ['„Bist du nicht müde?“ – „Nein, ich bin nicht müde.“', '“Kamu tidak lelah?” – “Tidak, saya tidak lelah.”'],
+      ],
+      table: {
+        head: ['Pertanyaan', 'Jawaban positif', 'Jawaban negatif'],
+        rows: [
+          ['Bist du müde?', 'Ja, ich bin müde.', 'Nein, ich bin nicht müde.'],
+          ['Bist du nicht müde?', 'Doch, ich bin müde.', 'Nein, ich bin nicht müde.'],
+          ['Hast du kein Auto?', 'Doch, ich habe ein Auto.', 'Nein, ich habe kein Auto.'],
+        ],
+      },
+      vocab: [
+        ['doch', 'kok, justru (jawaban positif)'],
+        ['natürlich', 'tentu saja'],
+        ['vielleicht', 'mungkin'],
+        ['genau', 'tepat, betul'],
+        ['Das stimmt.', 'Itu benar.'],
+        ['falsch', 'salah'],
+        ['sicher', 'pasti, yakin'],
+        ['eigentlich', 'sebenarnya'],
+      ],
+      examples: [
+        ['Kommst du nicht mit? Doch, ich komme mit!', 'Kamu tidak ikut? Ikut kok!'],
+        ['Hast du Hunger? Ja, natürlich!', 'Kamu lapar? Ya, tentu saja!'],
+        ['Bist du sicher? Ja, ganz sicher.', 'Kamu yakin? Ya, sangat yakin.'],
+        ['Das stimmt nicht.', 'Itu tidak benar.'],
+        ['Vielleicht komme ich morgen.', 'Mungkin saya datang besok.'],
+        ['Ist das falsch? Nein, das ist richtig.', 'Apakah itu salah? Tidak, itu benar.'],
+      ],
+      text: {
+        title: ['Am Telefon mit Mama', 'Bertelepon dengan Mama'],
+        lines: [
+          ['„Du hast keine Jacke dabei, oder?“ – „Doch, Mama, ich habe eine Jacke.“', '“Kamu tidak bawa jaket, kan?” – “Bawa kok, Ma, aku bawa jaket.”'],
+          ['„Und hast du Geld?“ – „Ja, ich habe Geld.“', '“Dan kamu punya uang?” – “Ya, aku punya uang.”'],
+          ['„Bist du nicht müde?“ – „Nein, ich bin nicht müde. Tschüss, Mama!“', '“Kamu tidak capek?” – “Tidak, aku tidak capek. Dadah, Ma!”'],
+        ],
+        checks: [
+          ['Die Person hat eine Jacke dabei.', 'Orang itu membawa jaket.', true],
+          ['Die Person ist müde.', 'Orang itu lelah.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Du hast Hunger. Antworte: „Hast du keinen Hunger?“', 'Kamu sebenarnya lapar. Jawab pertanyaan: “Hast du keinen Hunger?”'],
+        model: ['Doch, ich habe Hunger.', 'Lapar kok, saya lapar.'],
+        keys: [['doch'], ['hunger']],
+        min: 3,
+      },
+      drills: [
+        { t: 'mc', q: ['Bist du nicht müde? – ___, ich bin sehr müde.', 'Kamu tidak lelah? – Lelah kok, saya sangat lelah.'], o: ['Doch', 'Ja', 'Nein'], e: ['Auf eine negative Frage: positive Antwort mit „doch“.', 'Untuk pertanyaan negatif, jawaban positif memakai “doch”.'] },
+        { t: 'mc', q: ['Bist du müde? – ___, ich bin müde.', 'Kamu lelah? – Ya, saya lelah.'], o: ['Ja', 'Doch', 'Nein'] },
+        { t: 'mc', q: ['Hast du kein Handy? – ___, ich habe kein Handy.', 'Kamu tidak punya HP? – Tidak, saya tidak punya HP.'], o: ['Nein', 'Doch', 'Ja'] },
+        { t: 'mc', q: ['Kommst du nicht? – ___, ich komme!', 'Kamu tidak datang? – Datang kok!'], o: ['Doch', 'Ja', 'Nein'] },
+        { t: 'fill', q: ['Das ist nicht richtig, das ist ___.', 'Itu tidak benar, itu salah.'], a: ['falsch'] },
+      ],
+    },
+    // 10 ────────────────────────────────────────────────────────────
+    {
+      title: ['Personen beschreiben', 'Menggambarkan orang'],
+      explain: [
+        ['Mit „sein“ und „haben“ kann man Personen gut beschreiben.', 'Dengan “sein” dan “haben” kita bisa menggambarkan orang dengan baik.'],
+        ['„sein“ + Adjektiv: Sie ist groß, schlank und freundlich.', '“sein” + kata sifat: Sie ist groß, schlank und freundlich.'],
+        ['„haben“ + Nomen: Er hat blaue Augen und kurze Haare.', '“haben” + kata benda: Er hat blaue Augen und kurze Haare.'],
+        ['Vor einem Nomen im Plural bekommt das Adjektiv hier ein „-e“: blaue Augen, lange Haare.', 'Di depan kata benda jamak (tanpa artikel), kata sifat mendapat “-e”: blaue Augen, lange Haare.'],
+      ],
+      vocab: [
+        ['die Haare', 'rambut'],
+        ['die Augen', 'mata'],
+        ['schlank', 'langsing'],
+        ['freundlich', 'ramah'],
+        ['blond', 'pirang'],
+        ['braun', 'cokelat'],
+        ['die Brille', 'kacamata'],
+        ['ruhig', 'tenang, pendiam'],
+      ],
+      examples: [
+        ['Sie hat lange Haare.', 'Dia berambut panjang.'],
+        ['Er hat braune Augen.', 'Dia bermata cokelat.'],
+        ['Meine Mutter ist schlank und freundlich.', 'Ibuku langsing dan ramah.'],
+        ['Mein Lehrer hat eine Brille.', 'Guruku berkacamata.'],
+        ['Das Kind ist blond.', 'Anak itu berambut pirang.'],
+        ['Mein Vater ist ruhig.', 'Ayahku pendiam.'],
+      ],
+      text: {
+        title: ['Wer ist das?', 'Siapa itu?'],
+        lines: [
+          ['Meine beste Freundin heißt Citra.', 'Sahabatku bernama Citra.'],
+          ['Sie ist nicht sehr groß und hat lange, schwarze Haare.', 'Dia tidak terlalu tinggi dan berambut panjang hitam.'],
+          ['Sie hat eine Brille und ist immer freundlich.', 'Dia berkacamata dan selalu ramah.'],
+        ],
+        checks: [
+          ['Citra hat kurze Haare.', 'Citra berambut pendek.', false],
+          ['Citra hat eine Brille.', 'Citra berkacamata.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Beschreib eine Person in 2–3 Sätzen mit „ist“ und „hat“.', 'Gambarkan seseorang dalam 2–3 kalimat dengan “ist” dan “hat”.'],
+        model: ['Mein Bruder ist groß und ruhig. Er hat kurze Haare und braune Augen.', 'Saudara laki-lakiku tinggi dan pendiam. Dia berambut pendek dan bermata cokelat.'],
+        keys: [['ist'], ['hat']],
+        min: 8,
+      },
+      drills: [
+        { t: 'mc', q: ['Sie ___ blaue Augen.', 'Dia bermata biru.'], o: ['hat', 'ist', 'sind'] },
+        { t: 'mc', q: ['Er ___ sehr freundlich.', 'Dia sangat ramah.'], o: ['ist', 'hat', 'habe'] },
+        { t: 'mc', q: ['Mein Opa hat eine ___.', 'Kakekku berkacamata.'], o: ['Brille', 'Augen', 'Haare'] },
+        { t: 'fill', q: ['Sie hat lang___ Haare.', 'Dia berambut panjang.'], a: ['e'], e: ['Plural ohne Artikel: lange Haare.', 'Kata sifat sebelum kata benda jamak tanpa artikel: lange Haare.'] },
+        { t: 'mc', q: ['Die Kinder ___ blond.', 'Anak-anak itu berambut pirang.'], o: ['sind', 'haben', 'ist'] },
+      ],
+    },
+  ],
+};
+
+export default level;

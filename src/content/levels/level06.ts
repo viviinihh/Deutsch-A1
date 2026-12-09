@@ -1,0 +1,638 @@
+import type { LevelContent } from '../types';
+
+const level: LevelContent = {
+  n: 6,
+  title: ['Verben & Satzbau', 'Kata Kerja & Struktur Kalimat'],
+  icon: '🏃',
+  goal: [
+    'Du konjugierst regelmäßige und unregelmäßige Verben, benutzt Modalverben und trennbare Verben und baust richtige Sätze.',
+    'Kamu mengonjugasi kata kerja beraturan dan tak beraturan, memakai kata kerja modal dan kata kerja terpisah, serta menyusun kalimat yang benar.',
+  ],
+  topics: [
+    // 1 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Regelmäßige Verben', 'Kata kerja beraturan'],
+      explain: [
+        ['Verben haben im Infinitiv die Endung „-en“: wohnen, lernen, machen.', 'Kata kerja dalam bentuk dasar (infinitif) berakhiran “-en”: wohnen, lernen, machen.'],
+        ['Man nimmt den Stamm und fügt eine Endung hinzu: ich lerne, du lernst, er lernt.', 'Ambil akar katanya (lern-) lalu tambahkan akhiran: ich lerne, du lernst, er lernt.'],
+        ['Die Endungen sind: -e, -st, -t, -en, -t, -en.', 'Akhirannya: -e, -st, -t, -en, -t, -en.'],
+        ['Im Indonesischen ändert sich das Verb nicht – im Deutschen schon!', 'Dalam bahasa Indonesia kata kerja tidak berubah — dalam bahasa Jerman berubah!'],
+      ],
+      table: {
+        head: ['Kata ganti', 'lernen', 'machen'],
+        rows: [
+          ['ich', 'lerne', 'mache'],
+          ['du', 'lernst', 'machst'],
+          ['er / sie / es', 'lernt', 'macht'],
+          ['wir', 'lernen', 'machen'],
+          ['ihr', 'lernt', 'macht'],
+          ['sie / Sie', 'lernen', 'machen'],
+        ],
+      },
+      vocab: [
+        ['machen', 'membuat, melakukan'],
+        ['kaufen', 'membeli'],
+        ['kochen', 'memasak'],
+        ['fragen', 'bertanya'],
+        ['sagen', 'berkata'],
+        ['brauchen', 'membutuhkan'],
+        ['suchen', 'mencari'],
+        ['besuchen', 'mengunjungi'],
+      ],
+      examples: [
+        ['Ich koche heute.', 'Hari ini saya memasak.'],
+        ['Was machst du?', 'Kamu sedang apa?'],
+        ['Er kauft Brot.', 'Dia membeli roti.'],
+        ['Wir besuchen Oma.', 'Kami mengunjungi nenek.'],
+        ['Ihr fragt viel.', 'Kalian banyak bertanya.'],
+        ['Sie suchen eine Wohnung.', 'Mereka mencari apartemen.'],
+      ],
+      text: {
+        title: ['Ein Samstag', 'Hari Sabtu'],
+        lines: [
+          ['Am Samstag kauft Lisa Gemüse und kocht für die Familie.', 'Pada hari Sabtu Lisa membeli sayuran dan memasak untuk keluarga.'],
+          ['Ihr Mann macht sauber und die Kinder spielen.', 'Suaminya bersih-bersih dan anak-anak bermain.'],
+          ['Am Abend besuchen sie die Großeltern.', 'Malam harinya mereka mengunjungi kakek-nenek.'],
+        ],
+        checks: [
+          ['Lisa kocht für die Familie.', 'Lisa memasak untuk keluarga.', true],
+          ['Am Abend besuchen sie Freunde.', 'Malam harinya mereka mengunjungi teman.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Konjugiere „kaufen“: ich …, du …, er …', 'Konjugasikan “kaufen”: ich …, du …, er …'],
+        model: ['ich kaufe, du kaufst, er kauft', 'saya membeli, kamu membeli, dia membeli'],
+        keys: [['ich kaufe'], ['du kaufst'], ['er kauft']],
+        min: 6,
+      },
+      drills: [
+        { t: 'fill', q: ['Ich ___ Deutsch. (lernen)', 'Saya belajar bahasa Jerman.'], a: ['lerne'] },
+        { t: 'fill', q: ['Du ___ Brot. (kaufen)', 'Kamu membeli roti.'], a: ['kaufst'], e: ['du → Endung -st: du kaufst.', 'du → akhiran -st: du kaufst.'] },
+        { t: 'fill', q: ['Sie ___ eine Wohnung. (suchen, mereka)', 'Mereka mencari apartemen.'], a: ['suchen'] },
+        { t: 'mc', q: ['Er ___ Tee. (kochen)', 'Dia membuat teh.'], o: ['kocht', 'kochst', 'koche'] },
+        { t: 'mc', q: ['Ihr ___ viel. (fragen)', 'Kalian banyak bertanya.'], o: ['fragt', 'fragen', 'fragst'] },
+      ],
+    },
+    // 2 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Verben auf -t, -d, -s, -z', 'Kata kerja berakar -t, -d, -s, -z'],
+      explain: [
+        ['Endet der Stamm auf -t oder -d, kommt ein „e“ dazu: du arbeitest, er arbeitet, ihr findet.', 'Jika akar kata berakhiran -t atau -d, ditambahkan “e”: du arbeitest, er arbeitet, ihr findet.'],
+        ['So kann man die Endung besser aussprechen.', 'Dengan begitu akhirannya lebih mudah diucapkan.'],
+        ['Endet der Stamm auf -s, -ß oder -z, bekommt „du“ nur ein „-t“: du heißt, du tanzt, du reist.', 'Jika akar kata berakhiran -s, -ß, atau -z, “du” hanya mendapat “-t”: du heißt, du tanzt, du reist.'],
+        ['Die anderen Formen sind regelmäßig.', 'Bentuk-bentuk lainnya beraturan.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'arbeiten', 'finden', 'tanzen'],
+        rows: [
+          ['ich', 'arbeite', 'finde', 'tanze'],
+          ['du', 'arbeitest', 'findest', 'tanzt'],
+          ['er / sie / es', 'arbeitet', 'findet', 'tanzt'],
+          ['wir', 'arbeiten', 'finden', 'tanzen'],
+          ['ihr', 'arbeitet', 'findet', 'tanzt'],
+          ['sie / Sie', 'arbeiten', 'finden', 'tanzen'],
+        ],
+      },
+      vocab: [
+        ['finden', 'menemukan; menganggap'],
+        ['tanzen', 'menari'],
+        ['reisen', 'bepergian'],
+        ['warten', 'menunggu'],
+        ['antworten', 'menjawab'],
+        ['kosten', 'berharga (biaya)'],
+        ['öffnen', 'membuka'],
+        ['heiraten', 'menikah (kata kerja)'],
+      ],
+      examples: [
+        ['Du arbeitest viel.', 'Kamu banyak bekerja.'],
+        ['Er wartet auf den Bus.', 'Dia menunggu bus.'],
+        ['Wie findest du das Buch?', 'Bagaimana menurutmu buku itu?'],
+        ['Du tanzt sehr gut!', 'Kamu menari dengan sangat baik!'],
+        ['Was kostet das?', 'Berapa harganya?'],
+        ['Sie öffnet das Fenster.', 'Dia membuka jendela.'],
+      ],
+      text: {
+        title: ['An der Haltestelle', 'Di halte'],
+        lines: [
+          ['Jonas wartet schon zwanzig Minuten auf den Bus.', 'Jonas sudah menunggu bus selama dua puluh menit.'],
+          ['Er arbeitet heute ab acht Uhr und ist schon spät dran.', 'Hari ini dia bekerja mulai pukul delapan dan sudah terlambat.'],
+          ['Er ruft seinen Chef an, aber niemand antwortet.', 'Dia menelepon atasannya, tetapi tidak ada yang menjawab.'],
+        ],
+        checks: [
+          ['Jonas wartet auf den Zug.', 'Jonas menunggu kereta.', false],
+          ['Niemand antwortet am Telefon.', 'Tidak ada yang menjawab telepon.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Konjugiere „arbeiten“: du …, er …, ihr …', 'Konjugasikan “arbeiten”: du …, er …, ihr …'],
+        model: ['du arbeitest, er arbeitet, ihr arbeitet', 'kamu bekerja, dia bekerja, kalian bekerja'],
+        keys: [['du arbeitest'], ['er arbeitet'], ['ihr arbeitet']],
+        min: 6,
+      },
+      drills: [
+        { t: 'fill', q: ['Du ___ viel. (arbeiten)', 'Kamu banyak bekerja.'], a: ['arbeitest'], e: ['Stamm auf -t → du arbeitest (mit e).', 'Akar berakhiran -t → du arbeitest (dengan e).'] },
+        { t: 'fill', q: ['Er ___ auf den Bus. (warten)', 'Dia menunggu bus.'], a: ['wartet'] },
+        { t: 'mc', q: ['Wie ___ du das? (finden)', 'Bagaimana menurutmu?'], o: ['findest', 'findst', 'findet'] },
+        { t: 'mc', q: ['Du ___ gut. (tanzen)', 'Kamu menari dengan baik.'], o: ['tanzt', 'tanzst', 'tanzest'], e: ['Stamm auf -z → du tanzt (nur -t).', 'Akar berakhiran -z → du tanzt (hanya -t).'] },
+        { t: 'mc', q: ['Was ___ das? – Fünf Euro.', 'Berapa harganya? – Lima euro.'], o: ['kostet', 'kostest', 'kosten'] },
+      ],
+    },
+    // 3 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Unregelmäßige Verben: a → ä', 'Kata kerja tak beraturan: a → ä'],
+      explain: [
+        ['Einige Verben ändern bei „du“ und „er/sie/es“ den Vokal.', 'Beberapa kata kerja mengubah vokalnya pada “du” dan “er/sie/es”.'],
+        ['Bei „fahren“ wird „a“ zu „ä“: du fährst, er fährt.', 'Pada “fahren”, “a” berubah menjadi “ä”: du fährst, er fährt.'],
+        ['Genauso: schlafen (du schläfst), tragen (du trägst), waschen (du wäschst).', 'Begitu juga: schlafen (du schläfst), tragen (du trägst), waschen (du wäschst).'],
+        ['Bei „laufen“ wird „au“ zu „äu“: du läufst, er läuft.', 'Pada “laufen”, “au” menjadi “äu”: du läufst, er läuft.'],
+        ['Bei wir, ihr und sie bleibt der Vokal gleich: wir fahren, ihr fahrt.', 'Pada wir, ihr, dan sie vokalnya tetap: wir fahren, ihr fahrt.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'fahren', 'schlafen', 'laufen'],
+        rows: [
+          ['ich', 'fahre', 'schlafe', 'laufe'],
+          ['du', 'fährst', 'schläfst', 'läufst'],
+          ['er / sie / es', 'fährt', 'schläft', 'läuft'],
+          ['wir', 'fahren', 'schlafen', 'laufen'],
+          ['ihr', 'fahrt', 'schlaft', 'lauft'],
+          ['sie / Sie', 'fahren', 'schlafen', 'laufen'],
+        ],
+      },
+      vocab: [
+        ['fahren', 'pergi (naik kendaraan), menyetir'],
+        ['schlafen', 'tidur'],
+        ['tragen', 'membawa; memakai (baju)'],
+        ['waschen', 'mencuci'],
+        ['laufen', 'berlari; berjalan'],
+        ['lange', 'lama'],
+        ['die Jacke', 'jaket'],
+        ['die Wäsche', 'cucian, pakaian kotor'],
+      ],
+      examples: [
+        ['Du fährst zu schnell!', 'Kamu menyetir terlalu cepat!'],
+        ['Das Baby schläft noch.', 'Bayinya masih tidur.'],
+        ['Er trägt eine Jacke.', 'Dia memakai jaket.'],
+        ['Sie wäscht die Wäsche.', 'Dia mencuci pakaian.'],
+        ['Läufst du gern?', 'Apakah kamu suka berlari?'],
+        ['Wir fahren mit dem Bus.', 'Kami naik bus.'],
+      ],
+      text: {
+        title: ['Sonntagmorgen', 'Minggu pagi'],
+        lines: [
+          ['Am Sonntag schläft Papa lange.', 'Pada hari Minggu ayah tidur lama.'],
+          ['Mama läuft im Park und Lukas fährt Fahrrad.', 'Ibu berlari di taman dan Lukas naik sepeda.'],
+          ['Später wäscht Papa das Auto.', 'Nanti ayah mencuci mobil.'],
+        ],
+        checks: [
+          ['Papa schläft am Sonntag lange.', 'Ayah tidur lama pada hari Minggu.', true],
+          ['Lukas läuft im Park.', 'Lukas berlari di taman.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib die du-Form: fahren, schlafen, laufen.', 'Tulis bentuk “du” dari: fahren, schlafen, laufen.'],
+        model: ['du fährst, du schläfst, du läufst', 'kamu pergi, kamu tidur, kamu berlari'],
+        keys: [['fährst'], ['schläfst'], ['läufst']],
+        min: 3,
+      },
+      drills: [
+        { t: 'fill', q: ['Du ___ nach Berlin. (fahren)', 'Kamu pergi ke Berlin.'], a: ['fährst'], e: ['a → ä: du fährst, er fährt.', 'a → ä: du fährst, er fährt.'] },
+        { t: 'fill', q: ['Das Kind ___ schon. (schlafen)', 'Anak itu sudah tidur.'], a: ['schläft'] },
+        { t: 'mc', q: ['Er ___ eine Brille. (tragen)', 'Dia memakai kacamata.'], o: ['trägt', 'tragt', 'trägst'] },
+        { t: 'mc', q: ['Wir ___ mit dem Zug. (fahren)', 'Kami naik kereta.'], o: ['fahren', 'fährt', 'fährst'], e: ['Bei „wir“ gibt es keinen Umlaut.', 'Pada “wir” tidak ada umlaut.'] },
+        { t: 'mc', q: ['Sie ___ jeden Morgen. (laufen, dia)', 'Dia berlari setiap pagi.'], o: ['läuft', 'lauft', 'laufen'] },
+      ],
+    },
+    // 4 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Unregelmäßige Verben: e → i / ie', 'Kata kerja tak beraturan: e → i / ie'],
+      explain: [
+        ['Andere Verben ändern „e“ zu „i“ oder „ie“ – auch nur bei „du“ und „er/sie/es“.', 'Kata kerja lain mengubah “e” menjadi “i” atau “ie” — juga hanya pada “du” dan “er/sie/es”.'],
+        ['e → i: essen (du isst), geben (du gibst), helfen (du hilfst), sprechen (du sprichst).', 'e → i: essen (du isst), geben (du gibst), helfen (du hilfst), sprechen (du sprichst).'],
+        ['e → ie: lesen (du liest), sehen (du siehst).', 'e → ie: lesen (du liest), sehen (du siehst).'],
+        ['Achtung, „nehmen“ ist besonders: du nimmst, er nimmt.', 'Perhatikan, “nehmen” istimewa: du nimmst, er nimmt.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'essen', 'lesen', 'nehmen'],
+        rows: [
+          ['ich', 'esse', 'lese', 'nehme'],
+          ['du', 'isst', 'liest', 'nimmst'],
+          ['er / sie / es', 'isst', 'liest', 'nimmt'],
+          ['wir', 'essen', 'lesen', 'nehmen'],
+          ['ihr', 'esst', 'lest', 'nehmt'],
+          ['sie / Sie', 'essen', 'lesen', 'nehmen'],
+        ],
+      },
+      vocab: [
+        ['essen', 'makan'],
+        ['lesen', 'membaca'],
+        ['sehen', 'melihat'],
+        ['nehmen', 'mengambil; memilih'],
+        ['geben', 'memberi'],
+        ['helfen', 'membantu'],
+        ['vergessen', 'lupa'],
+        ['der Film', 'film'],
+      ],
+      examples: [
+        ['Was isst du gern?', 'Kamu suka makan apa?'],
+        ['Er liest ein Buch.', 'Dia membaca buku.'],
+        ['Siehst du das Haus?', 'Apakah kamu melihat rumah itu?'],
+        ['Ich nehme den Bus.', 'Saya naik bus.'],
+        ['Sie hilft ihrer Mutter.', 'Dia membantu ibunya.'],
+        ['Er vergisst immer seinen Schlüssel.', 'Dia selalu lupa membawa kuncinya.'],
+      ],
+      text: {
+        title: ['Im Café', 'Di kafe'],
+        lines: [
+          ['Sara und Tom sitzen im Café.', 'Sara dan Tom duduk di kafe.'],
+          ['Sara isst ein Stück Kuchen und liest die Zeitung.', 'Sara makan sepotong kue dan membaca koran.'],
+          ['Tom nimmt nur einen Kaffee. Er sieht aus dem Fenster.', 'Tom hanya memesan kopi. Dia melihat ke luar jendela.'],
+        ],
+        checks: [
+          ['Sara liest ein Buch.', 'Sara membaca buku.', false],
+          ['Tom nimmt einen Kaffee.', 'Tom memesan kopi.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib die er-Form: essen, lesen, nehmen.', 'Tulis bentuk “er” dari: essen, lesen, nehmen.'],
+        model: ['er isst, er liest, er nimmt', 'dia makan, dia membaca, dia mengambil'],
+        keys: [['isst'], ['liest'], ['nimmt']],
+        min: 3,
+      },
+      drills: [
+        { t: 'fill', q: ['Was ___ du gern? (essen)', 'Kamu suka makan apa?'], a: ['isst'] },
+        { t: 'fill', q: ['Er ___ die Zeitung. (lesen)', 'Dia membaca koran.'], a: ['liest'], e: ['e → ie: du liest, er liest.', 'e → ie: du liest, er liest.'] },
+        { t: 'mc', q: ['Du ___ den Bus. (nehmen)', 'Kamu naik bus.'], o: ['nimmst', 'nehmst', 'nimmt'] },
+        { t: 'mc', q: ['___ du das Schild? (sehen)', 'Apakah kamu melihat papan itu?'], o: ['Siehst', 'Sehst', 'Sieht'] },
+        { t: 'mc', q: ['Wir ___ Pizza. (essen)', 'Kami makan pizza.'], o: ['essen', 'isst', 'esst'] },
+      ],
+    },
+    // 5 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Das Verb auf Position 2', 'Kata kerja di posisi kedua'],
+      explain: [
+        ['Im deutschen Aussagesatz steht das Verb immer auf Position 2.', 'Dalam kalimat pernyataan bahasa Jerman, kata kerja selalu berada di posisi kedua.'],
+        ['Position 1 ist oft das Subjekt: Ich (1) lerne (2) Deutsch.', 'Posisi pertama sering diisi subjek: Ich (1) lerne (2) Deutsch.'],
+        ['Eine Position ist ein Satzteil, nicht ein Wort: „Mein Bruder“ ist eine Position.', '“Posisi” adalah satu bagian kalimat, bukan satu kata: “Mein Bruder” dihitung satu posisi.'],
+        ['Ja/Nein-Fragen beginnen mit dem Verb: Lernst du Deutsch?', 'Pertanyaan ya/tidak dimulai dengan kata kerja: Lernst du Deutsch?'],
+      ],
+      table: {
+        head: ['Posisi 1', 'Posisi 2 (verba)', 'Sisanya'],
+        rows: [
+          ['Ich', 'lerne', 'Deutsch.'],
+          ['Mein Bruder', 'wohnt', 'in Bonn.'],
+          ['Die Kinder', 'spielen', 'im Garten.'],
+        ],
+      },
+      vocab: [
+        ['der Satz', 'kalimat'],
+        ['das Verb', 'kata kerja'],
+        ['das Subjekt', 'subjek'],
+        ['die Position', 'posisi'],
+        ['oft', 'sering'],
+        ['immer', 'selalu'],
+        ['manchmal', 'kadang-kadang'],
+        ['zuerst', 'pertama-tama'],
+      ],
+      examples: [
+        ['Ich lerne jeden Tag Deutsch.', 'Saya belajar bahasa Jerman setiap hari.'],
+        ['Mein Bruder wohnt in Bonn.', 'Saudara laki-lakiku tinggal di Bonn.'],
+        ['Die Kinder spielen oft draußen.', 'Anak-anak sering bermain di luar.'],
+        ['Lernst du auch Deutsch?', 'Apakah kamu juga belajar bahasa Jerman?'],
+        ['Meine Freundin trinkt immer Tee.', 'Temanku selalu minum teh.'],
+        ['Wir kochen manchmal zusammen.', 'Kami kadang-kadang memasak bersama.'],
+      ],
+      text: {
+        title: ['Unser Deutschkurs', 'Kursus bahasa Jerman kami'],
+        lines: [
+          ['Der Kurs beginnt um neun Uhr.', 'Kursus dimulai pukul sembilan.'],
+          ['Die Lehrerin schreibt zuerst neue Wörter an die Tafel.', 'Guru pertama-tama menulis kata-kata baru di papan tulis.'],
+          ['Wir lesen dann einen Text und sprechen viel.', 'Lalu kami membaca teks dan banyak berbicara.'],
+        ],
+        checks: [
+          ['Der Kurs beginnt um acht Uhr.', 'Kursus dimulai pukul delapan.', false],
+          ['Die Lehrerin schreibt neue Wörter an die Tafel.', 'Guru menulis kata-kata baru di papan tulis.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Bilde einen Satz aus: Deutsch / ich / lerne / jeden Tag.', 'Susun menjadi kalimat: Deutsch / ich / lerne / jeden Tag.'],
+        model: ['Ich lerne jeden Tag Deutsch.', 'Saya belajar bahasa Jerman setiap hari.'],
+        keys: [['ich lerne']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Welcher Satz ist richtig?', 'Kalimat mana yang benar?'], o: ['Mein Bruder wohnt in Bonn.', 'Mein Bruder in Bonn wohnt.', 'In Bonn mein Bruder wohnt.'], e: ['Das Verb steht auf Position 2.', 'Kata kerja berada di posisi 2.'] },
+        { t: 'mc', q: ['Welcher Satz ist eine Ja/Nein-Frage?', 'Kalimat mana yang merupakan pertanyaan ya/tidak?'], o: ['Trinkst du Kaffee?', 'Du trinkst Kaffee.', 'Kaffee du trinkst?'] },
+        { t: 'mc', q: ['Die Kinder ___ im Garten.', 'Anak-anak bermain di kebun.'], o: ['spielen', 'spielt', 'spielst'] },
+        { t: 'mc', q: ['Wo steht das Verb im Aussagesatz?', 'Di mana posisi kata kerja dalam kalimat pernyataan?'], o: ['auf Position 2', 'auf Position 1', 'am Ende'] },
+        { t: 'fill', q: ['Meine Freundin ___ immer Tee. (trinken)', 'Temanku selalu minum teh.'], a: ['trinkt'] },
+      ],
+    },
+    // 6 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Zeit oder Ort am Satzanfang', 'Waktu atau tempat di awal kalimat'],
+      explain: [
+        ['Man kann den Satz auch mit einer Zeit oder einem Ort beginnen.', 'Kalimat juga bisa diawali dengan keterangan waktu atau tempat.'],
+        ['Das Verb bleibt auf Position 2 und das Subjekt kommt nach dem Verb: Heute lerne ich Deutsch.', 'Kata kerja tetap di posisi 2, dan subjek pindah ke belakang kata kerja: Heute lerne ich Deutsch.'],
+        ['Falsch ist: „Heute ich lerne Deutsch.“', 'Yang salah: “Heute ich lerne Deutsch.”'],
+        ['Typische Satzanfänge: heute, morgen, am Montag, um acht Uhr, in Berlin.', 'Awalan yang umum: heute, morgen, am Montag, um acht Uhr, in Berlin.'],
+      ],
+      table: {
+        head: ['Posisi 1', 'Posisi 2', 'Subjek', 'Sisanya'],
+        rows: [
+          ['Heute', 'lerne', 'ich', 'Deutsch.'],
+          ['Am Montag', 'arbeitet', 'er', 'lange.'],
+          ['In Berlin', 'wohnen', 'wir', 'seit 2020.'],
+        ],
+      },
+      vocab: [
+        ['morgen', 'besok'],
+        ['am Wochenende', 'pada akhir pekan'],
+        ['später', 'nanti'],
+        ['dann', 'lalu, kemudian'],
+        ['danach', 'setelah itu'],
+        ['abends', 'pada malam hari'],
+        ['morgens', 'pada pagi hari'],
+        ['jeden Tag', 'setiap hari'],
+      ],
+      examples: [
+        ['Morgen fahre ich nach Hamburg.', 'Besok saya pergi ke Hamburg.'],
+        ['Am Wochenende schlafen wir lange.', 'Pada akhir pekan kami tidur lama.'],
+        ['Abends sehe ich fern.', 'Malam hari saya menonton TV.'],
+        ['Morgens trinke ich Kaffee.', 'Setiap pagi saya minum kopi.'],
+        ['Dann gehen wir nach Hause.', 'Lalu kami pulang.'],
+        ['Jeden Tag lerne ich zehn Wörter.', 'Setiap hari saya belajar sepuluh kata.'],
+      ],
+      text: {
+        title: ['Mein Tag', 'Hariku'],
+        lines: [
+          ['Morgens trinke ich zuerst einen Kaffee.', 'Pagi hari aku pertama-tama minum kopi.'],
+          ['Dann fahre ich mit dem Bus zur Arbeit.', 'Lalu aku naik bus ke tempat kerja.'],
+          ['Abends koche ich und danach lese ich ein Buch.', 'Malam hari aku memasak dan setelah itu membaca buku.'],
+        ],
+        checks: [
+          ['Die Person fährt mit dem Auto zur Arbeit.', 'Orang itu naik mobil ke tempat kerja.', false],
+          ['Abends kocht die Person.', 'Malam hari orang itu memasak.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Beginne den Satz mit „Morgen“: Ich fahre nach Berlin.', 'Mulai kalimat dengan “Morgen”: Ich fahre nach Berlin.'],
+        model: ['Morgen fahre ich nach Berlin.', 'Besok saya pergi ke Berlin.'],
+        keys: [['morgen fahre ich']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Welcher Satz ist richtig?', 'Kalimat mana yang benar?'], o: ['Heute lerne ich Deutsch.', 'Heute ich lerne Deutsch.', 'Heute Deutsch ich lerne.'], e: ['Das Verb steht auf Position 2: Heute lerne ich …', 'Kata kerja di posisi 2: Heute lerne ich …'] },
+        { t: 'mc', q: ['Am Montag ___ er lange.', 'Pada hari Senin dia bekerja lama.'], o: ['arbeitet', 'er arbeitet', 'arbeiten'] },
+        { t: 'mc', q: ['Morgen ___ wir nach Bali.', 'Besok kami terbang ke Bali.'], o: ['fliegen', 'wir fliegen', 'fliegt'] },
+        { t: 'mc', q: ['Was ist richtig?', 'Mana yang benar?'], o: ['Abends sehe ich fern.', 'Abends ich sehe fern.', 'Abends fern ich sehe.'] },
+        { t: 'fill', q: ['Jeden Tag ___ ich zehn Wörter. (lernen)', 'Setiap hari saya belajar sepuluh kata.'], a: ['lerne'] },
+      ],
+    },
+    // 7 ─────────────────────────────────────────────────────────────
+    {
+      title: ['können und müssen', 'können (bisa) dan müssen (harus)'],
+      explain: [
+        ['Modalverben verändern die Bedeutung: „können“ und „müssen“.', 'Kata kerja modal mengubah makna kalimat: “können” (bisa) dan “müssen” (harus).'],
+        ['Das Modalverb steht auf Position 2, das zweite Verb im Infinitiv am Ende: Ich kann gut schwimmen.', 'Kata kerja modal di posisi 2, kata kerja kedua dalam bentuk dasar di akhir: Ich kann gut schwimmen.'],
+        ['Bei ich und er/sie/es gibt es keine Endung: ich kann, er kann, ich muss, sie muss.', 'Pada ich dan er/sie/es tidak ada akhiran: ich kann, er kann, ich muss, sie muss.'],
+        ['Im Singular ändert sich der Vokal: können → kann, müssen → muss.', 'Dalam bentuk tunggal vokalnya berubah: können → kann, müssen → muss.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'können', 'müssen'],
+        rows: [
+          ['ich', 'kann', 'muss'],
+          ['du', 'kannst', 'musst'],
+          ['er / sie / es', 'kann', 'muss'],
+          ['wir', 'können', 'müssen'],
+          ['ihr', 'könnt', 'müsst'],
+          ['sie / Sie', 'können', 'müssen'],
+        ],
+      },
+      vocab: [
+        ['können', 'bisa, dapat'],
+        ['müssen', 'harus'],
+        ['schwimmen', 'berenang'],
+        ['Auto fahren', 'menyetir mobil'],
+        ['Gitarre spielen', 'bermain gitar'],
+        ['früh', 'pagi-pagi, awal'],
+        ['aufräumen', 'merapikan'],
+        ['die Hausaufgaben', 'pekerjaan rumah (PR)'],
+      ],
+      examples: [
+        ['Ich kann gut schwimmen.', 'Saya bisa berenang dengan baik.'],
+        ['Kannst du Auto fahren?', 'Apakah kamu bisa menyetir mobil?'],
+        ['Er kann Gitarre spielen.', 'Dia bisa bermain gitar.'],
+        ['Ich muss heute arbeiten.', 'Hari ini saya harus bekerja.'],
+        ['Wir müssen früh aufstehen.', 'Kami harus bangun pagi-pagi.'],
+        ['Du musst die Hausaufgaben machen.', 'Kamu harus mengerjakan PR.'],
+      ],
+      text: {
+        title: ['Eine Nachricht', 'Sebuah pesan'],
+        lines: [
+          ['Hallo Nina, ich kann heute leider nicht kommen.', 'Halo Nina, sayangnya hari ini aku tidak bisa datang.'],
+          ['Ich muss lange arbeiten und dann muss ich noch einkaufen.', 'Aku harus bekerja lama dan setelah itu masih harus berbelanja.'],
+          ['Kannst du morgen? Liebe Grüße, Eva', 'Kamu bisa besok? Salam sayang, Eva'],
+        ],
+        checks: [
+          ['Eva kann heute kommen.', 'Eva bisa datang hari ini.', false],
+          ['Eva muss heute lange arbeiten.', 'Eva harus bekerja lama hari ini.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Was kannst du gut? Was musst du heute machen? Schreib zwei Sätze.', 'Apa yang bisa kamu lakukan dengan baik? Apa yang harus kamu kerjakan hari ini? Tulis dua kalimat.'],
+        model: ['Ich kann gut kochen. Heute muss ich viel arbeiten.', 'Saya bisa memasak dengan baik. Hari ini saya harus banyak bekerja.'],
+        keys: [['kann'], ['muss']],
+        min: 6,
+      },
+      drills: [
+        { t: 'fill', q: ['Ich ___ gut schwimmen. (können)', 'Saya bisa berenang dengan baik.'], a: ['kann'] },
+        { t: 'fill', q: ['___ du Auto fahren? (können)', 'Apakah kamu bisa menyetir mobil?'], a: ['Kannst'] },
+        { t: 'fill', q: ['Er ___ heute arbeiten. (müssen)', 'Hari ini dia harus bekerja.'], a: ['muss'], e: ['er muss – ohne Endung.', 'er muss — tanpa akhiran.'] },
+        { t: 'mc', q: ['Welcher Satz ist richtig?', 'Kalimat mana yang benar?'], o: ['Ich muss heute lernen.', 'Ich muss lernen heute.', 'Ich lernen muss heute.'], e: ['Der Infinitiv steht am Ende.', 'Kata kerja bentuk dasar berada di akhir kalimat.'] },
+        { t: 'mc', q: ['Wir ___ früh aufstehen. (müssen)', 'Kami harus bangun pagi-pagi.'], o: ['müssen', 'muss', 'müsst'] },
+      ],
+    },
+    // 8 ─────────────────────────────────────────────────────────────
+    {
+      title: ['möchten und wollen', 'möchten dan wollen (ingin, mau)'],
+      explain: [
+        ['„Möchten“ ist höflich: Ich möchte einen Kaffee.', '“Möchten” bersifat sopan (ingin): Ich möchte einen Kaffee.'],
+        ['„Wollen“ ist direkter und stärker: Ich will nach Hause!', '“Wollen” lebih langsung dan kuat: Ich will nach Hause! (Aku mau pulang!)'],
+        ['Auch hier steht der Infinitiv am Ende: Ich möchte Deutsch lernen.', 'Di sini pun kata kerja kedua berada di akhir: Ich möchte Deutsch lernen.'],
+        ['Im Restaurant oder Geschäft sagt man besser „Ich möchte …“.', 'Di restoran atau toko sebaiknya pakai “Ich möchte …”.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'möchten', 'wollen'],
+        rows: [
+          ['ich', 'möchte', 'will'],
+          ['du', 'möchtest', 'willst'],
+          ['er / sie / es', 'möchte', 'will'],
+          ['wir', 'möchten', 'wollen'],
+          ['ihr', 'möchtet', 'wollt'],
+          ['sie / Sie', 'möchten', 'wollen'],
+        ],
+      },
+      vocab: [
+        ['möchten', 'ingin (sopan)'],
+        ['wollen', 'mau (langsung)'],
+        ['nach Hause', 'pulang, ke rumah'],
+        ['studieren', 'kuliah'],
+        ['der Urlaub', 'liburan'],
+        ['die Reise', 'perjalanan'],
+        ['das Meer', 'laut, pantai'],
+        ['der Plan', 'rencana'],
+      ],
+      examples: [
+        ['Ich möchte einen Tee, bitte.', 'Saya mau teh, tolong.'],
+        ['Möchtest du mitkommen?', 'Kamu mau ikut?'],
+        ['Er will nach Hause.', 'Dia mau pulang.'],
+        ['Wir möchten in Deutschland studieren.', 'Kami ingin kuliah di Jerman.'],
+        ['Was willst du am Wochenende machen?', 'Apa yang mau kamu lakukan di akhir pekan?'],
+        ['Sie möchte eine Reise machen.', 'Dia ingin melakukan perjalanan.'],
+      ],
+      text: {
+        title: ['Pläne für den Urlaub', 'Rencana liburan'],
+        lines: [
+          ['Familie Pohl möchte im Sommer Urlaub machen.', 'Keluarga Pohl ingin berlibur pada musim panas.'],
+          ['Die Kinder wollen ans Meer, aber Papa möchte in die Berge.', 'Anak-anak mau ke pantai, tetapi ayah ingin ke pegunungan.'],
+          ['Mama sagt: „Wir können beides machen!“', 'Ibu berkata: “Kita bisa melakukan keduanya!”'],
+        ],
+        checks: [
+          ['Die Kinder wollen ans Meer.', 'Anak-anak mau ke pantai.', true],
+          ['Papa möchte ans Meer.', 'Ayah ingin ke pantai.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Was möchtest du nächstes Jahr machen? Schreib einen Satz mit „möchte“.', 'Apa yang ingin kamu lakukan tahun depan? Tulis satu kalimat dengan “möchte”.'],
+        model: ['Ich möchte nächstes Jahr nach Deutschland reisen.', 'Tahun depan saya ingin bepergian ke Jerman.'],
+        keys: [['ich möchte']],
+        min: 4,
+      },
+      drills: [
+        { t: 'fill', q: ['Ich ___ einen Kaffee, bitte. (möchten)', 'Saya mau kopi, tolong.'], a: ['möchte'] },
+        { t: 'fill', q: ['___ du mitkommen? (möchten)', 'Kamu mau ikut?'], a: ['Möchtest'] },
+        { t: 'mc', q: ['Er ___ nach Hause. (wollen)', 'Dia mau pulang.'], o: ['will', 'wollt', 'willst'] },
+        { t: 'mc', q: ['Was ist im Restaurant höflicher?', 'Mana yang lebih sopan di restoran?'], o: ['Ich möchte eine Suppe.', 'Ich will eine Suppe.', 'Suppe!'] },
+        { t: 'mc', q: ['Wir möchten in Deutschland ___.', 'Kami ingin kuliah di Jerman.'], o: ['studieren', 'studiert', 'studierst'] },
+      ],
+    },
+    // 9 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Trennbare Verben', 'Kata kerja terpisah'],
+      explain: [
+        ['Manche Verben haben eine Vorsilbe, die sich trennt: aufstehen, einkaufen, fernsehen.', 'Beberapa kata kerja punya awalan yang bisa terpisah: aufstehen (bangun), einkaufen (berbelanja), fernsehen (menonton TV).'],
+        ['Im Satz steht das Verb auf Position 2 und die Vorsilbe am Ende: Ich stehe um sieben Uhr auf.', 'Dalam kalimat, kata kerja di posisi 2 dan awalannya di akhir: Ich stehe um sieben Uhr auf.'],
+        ['Die Vorsilbe ist betont: AUFstehen, EINkaufen.', 'Awalannya diucapkan dengan tekanan: AUFstehen, EINkaufen.'],
+        ['Mit Modalverb bleibt das Verb zusammen am Ende: Ich muss früh aufstehen.', 'Dengan kata kerja modal, kata kerjanya utuh di akhir: Ich muss früh aufstehen.'],
+      ],
+      table: {
+        head: ['Infinitif', 'Kalimat'],
+        rows: [
+          ['aufstehen', 'Ich stehe um 7 Uhr auf.'],
+          ['einkaufen', 'Wir kaufen am Samstag ein.'],
+          ['anrufen', 'Er ruft seine Mutter an.'],
+          ['fernsehen', 'Sie sieht abends fern.'],
+          ['mitkommen', 'Kommst du mit?'],
+        ],
+      },
+      vocab: [
+        ['aufstehen', 'bangun (dari tidur)'],
+        ['einkaufen', 'berbelanja'],
+        ['fernsehen', 'menonton TV'],
+        ['mitkommen', 'ikut'],
+        ['abholen', 'menjemput'],
+        ['ankommen', 'tiba'],
+        ['anfangen', 'mulai'],
+        ['zumachen', 'menutup'],
+      ],
+      examples: [
+        ['Ich stehe um sieben Uhr auf.', 'Saya bangun pukul tujuh.'],
+        ['Wir kaufen am Samstag ein.', 'Kami berbelanja pada hari Sabtu.'],
+        ['Sie sieht abends fern.', 'Dia menonton TV pada malam hari.'],
+        ['Kommst du mit?', 'Kamu ikut?'],
+        ['Ich hole dich um acht ab.', 'Aku menjemputmu pukul delapan.'],
+        ['Der Zug kommt um neun Uhr an.', 'Kereta tiba pukul sembilan.'],
+      ],
+      text: {
+        title: ['Ein langer Montag', 'Senin yang panjang'],
+        lines: [
+          ['Herr Wolf steht um sechs Uhr auf.', 'Pak Wolf bangun pukul enam.'],
+          ['Die Arbeit fängt um sieben an und hört um fünf auf.', 'Pekerjaannya mulai pukul tujuh dan selesai pukul lima.'],
+          ['Danach kauft er ein und abends sieht er fern.', 'Setelah itu dia berbelanja dan malam hari menonton TV.'],
+        ],
+        checks: [
+          ['Herr Wolf steht um sieben Uhr auf.', 'Pak Wolf bangun pukul tujuh.', false],
+          ['Abends sieht Herr Wolf fern.', 'Malam hari Pak Wolf menonton TV.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Wann stehst du auf? Schreib einen Satz mit „aufstehen“.', 'Jam berapa kamu bangun? Tulis satu kalimat dengan “aufstehen”.'],
+        model: ['Ich stehe um sechs Uhr auf.', 'Saya bangun pukul enam.'],
+        keys: [['stehe'], ['auf']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Welcher Satz ist richtig?', 'Kalimat mana yang benar?'], o: ['Ich stehe um sieben Uhr auf.', 'Ich aufstehe um sieben Uhr.', 'Ich stehe auf um sieben Uhr auf.'], e: ['Die Vorsilbe steht am Ende: Ich stehe … auf.', 'Awalannya berada di akhir: Ich stehe … auf.'] },
+        { t: 'fill', q: ['Wir kaufen am Samstag ___.', 'Kami berbelanja pada hari Sabtu.'], a: ['ein'] },
+        { t: 'fill', q: ['Sie sieht abends ___.', 'Dia menonton TV pada malam hari.'], a: ['fern'] },
+        { t: 'mc', q: ['Kommst du ___?', 'Kamu ikut?'], o: ['mit', 'an', 'auf'] },
+        { t: 'mc', q: ['Ich muss morgen früh ___.', 'Besok saya harus bangun pagi.'], o: ['aufstehen', 'stehe auf', 'auf stehen'] },
+      ],
+    },
+    // 10 ────────────────────────────────────────────────────────────
+    {
+      title: ['Freizeit und Hobbys', 'Waktu luang dan hobi'],
+      explain: [
+        ['Mit „gern“ sagt man, was man mag: Ich schwimme gern.', 'Dengan “gern” kita menyatakan kesukaan: Ich schwimme gern. (Saya suka berenang.)'],
+        ['„Gern“ steht nach dem Verb: Er liest gern. Wir kochen gern.', '“Gern” diletakkan setelah kata kerja: Er liest gern. Wir kochen gern.'],
+        ['Mit „nicht gern“ sagt man, was man nicht mag: Ich tanze nicht gern.', 'Dengan “nicht gern” kita menyatakan ketidaksukaan: Ich tanze nicht gern.'],
+        ['Nach dem Hobby fragt man: „Was machst du gern?“ oder „Was ist dein Hobby?“', 'Untuk menanyakan hobi: “Was machst du gern?” atau “Was ist dein Hobby?”'],
+      ],
+      vocab: [
+        ['die Freizeit', 'waktu luang'],
+        ['Fußball spielen', 'bermain sepak bola'],
+        ['fotografieren', 'memotret'],
+        ['wandern', 'mendaki, menjelajah alam'],
+        ['malen', 'melukis'],
+        ['singen', 'bernyanyi'],
+        ['Rad fahren', 'bersepeda'],
+        ['ins Kino gehen', 'pergi ke bioskop'],
+      ],
+      examples: [
+        ['Ich spiele gern Fußball.', 'Saya suka bermain sepak bola.'],
+        ['Was machst du gern in der Freizeit?', 'Apa yang suka kamu lakukan di waktu luang?'],
+        ['Meine Schwester malt gern.', 'Saudara perempuanku suka melukis.'],
+        ['Wir wandern gern in den Bergen.', 'Kami suka mendaki di pegunungan.'],
+        ['Er singt nicht gern.', 'Dia tidak suka bernyanyi.'],
+        ['Am Wochenende gehe ich ins Kino.', 'Pada akhir pekan saya pergi ke bioskop.'],
+      ],
+      text: {
+        title: ['Hobbys in der Familie', 'Hobi dalam keluarga'],
+        lines: [
+          ['In meiner Familie haben alle andere Hobbys.', 'Di keluargaku setiap orang punya hobi yang berbeda.'],
+          ['Mein Vater fotografiert gern und meine Mutter singt in einem Chor.', 'Ayahku suka memotret dan ibuku bernyanyi di sebuah paduan suara.'],
+          ['Ich fahre gern Rad, aber ich wandere nicht gern.', 'Aku suka bersepeda, tetapi aku tidak suka mendaki.'],
+        ],
+        checks: [
+          ['Die Mutter singt in einem Chor.', 'Ibunya bernyanyi di paduan suara.', true],
+          ['Die Person wandert gern.', 'Orang itu suka mendaki.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Was machst du gern und was nicht gern? Schreib zwei Sätze.', 'Apa yang kamu suka dan tidak suka lakukan? Tulis dua kalimat.'],
+        model: ['Ich koche gern. Ich tanze nicht gern.', 'Saya suka memasak. Saya tidak suka menari.'],
+        keys: [['gern'], ['nicht gern']],
+        min: 6,
+      },
+      drills: [
+        { t: 'mc', q: ['Welcher Satz ist richtig?', 'Kalimat mana yang benar?'], o: ['Ich schwimme gern.', 'Ich gern schwimme.', 'Gern ich schwimme.'] },
+        { t: 'mc', q: ['Er tanzt ___ gern. Er findet Tanzen langweilig.', 'Dia tidak suka menari. Menurutnya menari membosankan.'], o: ['nicht', 'kein', 'keine'] },
+        { t: 'fill', q: ['Was machst du ___ in der Freizeit?', 'Apa yang suka kamu lakukan di waktu luang?'], a: ['gern', 'gerne'] },
+        { t: 'mc', q: ['Am Wochenende gehe ich ins ___.', 'Pada akhir pekan saya pergi ke bioskop.'], o: ['Kino', 'Kinos', 'Kinder'] },
+        { t: 'mc', q: ['Meine Schwester ___ gern. (malen)', 'Saudara perempuanku suka melukis.'], o: ['malt', 'malst', 'malen'] },
+      ],
+    },
+  ],
+};
+
+export default level;

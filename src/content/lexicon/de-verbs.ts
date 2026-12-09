@@ -1,0 +1,257 @@
+/**
+ * Kamus Jerman → Indonesia: kata kerja.
+ * Tanda * = kata kerja beraturan (konjugasinya dibuat otomatis).
+ * Kata kerja tak beraturan ditulis lengkap: ich, du, er, (ihr), lampau, Partizip II, perintah.
+ * Kata kerja terpisah dikenali otomatis dari kata dasarnya (stehe … auf → aufstehen).
+ */
+export default `
+# ── Kata kerja beraturan ──────────────────────────────────
+achten* = memperhatikan (achten auf)
+antworten* = menjawab
+arbeiten* = bekerja
+atmen* = bernapas
+baden* = mandi (berendam); berenang
+basteln* = membuat kerajinan tangan
+bauen* = membangun
+beantworten* = menjawab (pertanyaan)
+bedeuten* = berarti
+beenden* = menyelesaikan, mengakhiri
+begrüßen* = menyapa, menyambut
+benutzen* = memakai, menggunakan
+bereiten* = menyiapkan
+bestellen* = memesan
+besuchen* = mengunjungi
+betonen* = menekankan (memberi tekanan suku kata)
+bewerten* = menilai
+bezahlen* = membayar
+bilden* = membentuk
+brauchen* = membutuhkan, perlu
+buchstabieren* = mengeja
+dauern* = berlangsung, makan waktu
+decken* = menutup; den Tisch decken = menata meja makan
+diskutieren* = berdiskusi
+drücken* = menekan
+duschen* = mandi (pancuran)
+enden* = berakhir
+ergänzen* = melengkapi
+erklären* = menjelaskan
+erkälten* = masuk angin (sich erkälten)
+erreichen* = mencapai; berhasil menghubungi
+ersetzen* = mengganti
+erstellen* = membuat
+erzählen* = bercerita
+fehlen* = kurang, hilang, tidak ada
+feiern* = merayakan
+formulieren* = merumuskan, menyusun (kalimat)
+fotografieren* = memotret
+fragen* = bertanya
+frühstücken* = sarapan
+funktionieren* = berfungsi
+fügen* = menambahkan; menyambung
+führen* = memimpin; membawa (ke)
+füllen* = mengisi
+gehören* = milik (gehört mir = milikku)
+glauben* = percaya; mengira
+gratulieren* = memberi selamat
+grillen* = memanggang (barbekyu)
+heiraten* = menikah
+holen* = mengambil, menjemput
+hören* = mendengar
+grüßen* = menyapa, memberi salam
+hoffen* = berharap
+informieren* = memberi tahu
+interessieren* = menarik minat (sich interessieren für = tertarik pada)
+joggen* = jogging
+kaufen* = membeli
+klicken* = mengeklik
+kochen* = memasak
+kombinieren* = menggabungkan
+konjugieren* = mengonjugasikan (mengubah bentuk kata kerja)
+kontrollieren* = memeriksa
+korrigieren* = memperbaiki, mengoreksi
+kosten* = berharga; mencicipi
+kreuzen* = menyilang
+lachen* = tertawa
+lauten* = berbunyi (Die Antwort lautet … = jawabannya …)
+leben* = hidup; tinggal
+legen* = meletakkan
+lernen* = belajar
+lieben* = mencintai, sangat suka
+lösen* = memecahkan; menyelesaikan (soal)
+machen* = membuat; melakukan
+malen* = melukis
+markieren* = menandai
+meinen* = berpendapat; maksudnya
+merken* = menyadari; sich merken = mengingat
+mieten* = menyewa
+mischen* = mencampur
+notieren* = mencatat
+öffnen* = membuka
+ordnen* = mengurutkan, menata
+packen* = mengemas
+parken* = parkir
+passen* = cocok; pas (ukuran)
+planen* = merencanakan
+probieren* = mencoba
+putzen* = membersihkan
+rauchen* = merokok
+reagieren* = bereaksi, menanggapi
+rechnen* = berhitung | rechnest rechnet
+regnen* = hujan (es regnet)
+reisen* = bepergian, berwisata
+reparieren* = memperbaiki
+reservieren* = memesan (tempat), reservasi
+sagen* = berkata, mengatakan
+sammeln* = mengumpulkan
+schaffen* = berhasil (menyelesaikan)
+schauen* = melihat
+schicken* = mengirim
+schmecken* = terasa (enak)
+schneien* = turun salju
+sparen* = menabung, menghemat
+spielen* = bermain
+stellen* = menaruh (berdiri); eine Frage stellen = mengajukan pertanyaan
+stimmen* = benar, sesuai (Das stimmt = itu benar)
+studieren* = kuliah, belajar di universitas
+suchen* = mencari
+surfen* = berselancar (internet)
+tanzen* = menari
+telefonieren* = menelepon
+testen* = menguji
+trainieren* = berlatih
+trennen* = memisahkan
+üben* = berlatih
+verabschieden* = berpamitan (sich verabschieden)
+verändern* = mengubah
+verdienen* = mendapat penghasilan
+verkaufen* = menjual
+vermieten* = menyewakan
+vermissen* = merindukan
+verneinen* = menyangkal, membuat kalimat negatif
+versuchen* = mencoba
+verwechseln* = tertukar, keliru (mengira A adalah B)
+wählen* = memilih
+wandern* = mendaki, berjalan jauh (hiking)
+warten* = menunggu
+wechseln* = menukar, mengganti
+wohnen* = tinggal (bertempat tinggal)
+wünschen* = berharap, menginginkan
+zahlen* = membayar
+zählen* = menghitung
+zeigen* = menunjukkan
+ändern* = mengubah
+
+# ── Kata kerja terpisah (beraturan) ───────────────────────
+abholen* = menjemput
+anklicken* = mengeklik
+ankreuzen* = mencentang
+anmachen* = menyalakan
+anprobieren* = mencoba (pakaian)
+aufmachen* = membuka
+aufräumen* = merapikan, membereskan
+ausfüllen* = mengisi (formulir)
+ausmachen* = mematikan
+ausschalten* = mematikan (alat)
+einkaufen* = berbelanja
+einpacken* = membungkus, mengemas
+einschalten* = menyalakan (alat)
+hinzufügen* = menambahkan
+kennenlernen* = berkenalan, mengenal (pertama kali)
+vorbereiten* = mempersiapkan
+vorstellen* = memperkenalkan (sich vorstellen = memperkenalkan diri)
+weitermachen* = melanjutkan
+zuhören* = mendengarkan
+zumachen* = menutup
+abräumen* = membereskan (meja)
+
+# ── Kata kerja tak beraturan ──────────────────────────────
+backen = memanggang (kue) | backe bäckst bäckt backt backte gebacken
+beginnen = mulai | beginne beginnst beginnt begann begonnen
+bekommen = mendapat, menerima | bekomme bekommst bekommt bekam bekamen
+beschreiben = mendeskripsikan, menggambarkan | beschreibe beschreibst beschreibt beschrieb beschreib
+bestehen = lulus (ujian); terdiri (aus) | bestehe bestehst besteht bestand bestanden
+bitten = meminta (dengan sopan) | bitte bittest bittet bat gebeten
+bleiben = tetap; tinggal (tidak pergi) | bleibe bleibst bleibt blieb geblieben bleib
+bringen = membawa | bringe bringst bringt brachte gebracht bring
+denken = berpikir | denke denkst denkt dachte gedacht
+empfehlen = menyarankan, merekomendasikan | empfehle empfiehlst empfiehlt empfahl empfohlen
+erkennen = mengenali | erkenne erkennst erkennt erkannte erkannt
+essen = makan | esse isst esst aß aßen gegessen iss
+fahren = pergi (naik kendaraan); mengemudi | fahre fährst fährt fahrt fuhr fuhren gefahren fahr
+fallen = jatuh | falle fällst fällt fallt fiel fielen gefallen
+finden = menemukan; menganggap (Ich finde das gut = menurutku itu bagus) | finde findest findet fand fanden gefunden
+fliegen = terbang | fliege fliegst fliegt flog flogen geflogen
+geben = memberi | gebe gibst gibt gebt gab gaben gegeben gib
+gefallen = disukai (Das gefällt mir = aku suka itu) | gefällt gefiel
+gehen = pergi, berjalan | gehe gehst geht ging gingen gegangen geh
+gelten = berlaku | gilt galt gegolten
+halten = memegang; berhenti | halte hältst hält haltet hielt gehalten
+hängen = tergantung; menggantung | hänge hängst hängt hing gehangen gehängt
+heißen = bernama; berarti | heiße heißt hieß geheißen
+helfen = membantu | helfe hilfst hilft helft half geholfen hilf
+hinterlassen = meninggalkan (pesan) | hinterlasse hinterlässt hinterließ hinterlass
+kennen = kenal, tahu | kenne kennst kennt kannte gekannt
+klingen = terdengar, bunyinya | klinge klingst klingt klang geklungen
+kommen = datang | komme kommst kommt kam kamen gekommen komm
+laden = memuat | lade lädst lädt ladet lud geladen
+laufen = berlari; berjalan | laufe läufst läuft lauft lief gelaufen lauf
+lesen = membaca | lese liest lest las lasen gelesen lies
+liegen = terletak; berbaring | liege liegst liegt lag gelegen
+nehmen = mengambil; memesan (makanan) | nehme nimmst nimmt nehmt nahm genommen nimm
+rufen = memanggil; berseru | rufe rufst ruft rief gerufen ruf
+scheinen = bersinar; tampaknya | scheine scheinst scheint schien geschienen
+schlafen = tidur | schlafe schläfst schläft schlaft schlief geschlafen schlaf
+schließen = menutup | schließe schließt schloss geschlossen
+schneiden = memotong | schneide schneidest schneidet schnitt geschnitten
+schreiben = menulis | schreibe schreibst schreibt schrieb geschrieben schreib
+schwimmen = berenang | schwimme schwimmst schwimmt schwamm geschwommen
+sehen = melihat | sehe siehst sieht seht sah sahen gesehen sieh
+singen = bernyanyi | singe singst singt sang gesungen
+sitzen = duduk | sitze sitzt saß gesessen
+sprechen = berbicara | spreche sprichst spricht sprecht sprach gesprochen sprich
+stehen = berdiri; tertulis (Das steht im Text) | stehe stehst steht stand standen gestanden steh
+steigen = naik | steige steigst steigt stieg gestiegen
+tragen = membawa; memakai (pakaian) | trage trägst trägt tragt trug getragen
+treffen = bertemu | treffe triffst trifft trefft traf getroffen triff
+trinken = minum | trinke trinkst trinkt trank getrunken trink
+tun = melakukan, berbuat | tue tust tut tat getan
+übersetzen = menerjemahkan | übersetze übersetzt übersetzte
+unterschreiben = menandatangani | unterschreibe unterschreibst unterschreibt unterschrieb unterschrieben
+verbinden = menghubungkan | verbinde verbindest verbindet verband verbunden
+vergessen = lupa, melupakan | vergesse vergisst vergesst vergaß vergiss
+verstehen = mengerti | verstehe verstehst versteht verstand verstanden
+wachsen = tumbuh | wachse wächst wuchs gewachsen
+waschen = mencuci | wasche wäschst wäscht wascht wusch gewaschen
+wiederholen = mengulang | wiederhole wiederholst wiederholt wiederholte wiederholten
+ziehen = menarik; pindah | ziehe ziehst zieht zog gezogen
+geboren = lahir (Ich bin … geboren)
+
+# ── Kata kerja terpisah (tak beraturan) ───────────────────
+abfahren = berangkat | abgefahren
+ankommen = tiba | angekommen
+anfangen = mulai | fange+an fängst+an fängt+an fangt+an fangen+an fing+an angefangen anzufangen
+anrufen = menelepon | angerufen anzurufen
+ansehen = melihat, menonton (sich ansehen) | angesehen
+aufstehen = bangun (dari tidur) | aufstehe aufstehst aufsteht aufgestanden aufzustehen
+ausgehen = keluar (bersenang-senang) | ausgegangen
+aussehen = tampak, kelihatan | ausgesehen
+aussprechen = mengucapkan, melafalkan | ausgesprochen auszusprechen
+aussteigen = turun (dari kendaraan) | ausgestiegen
+einladen = mengundang | lade+ein lädst+ein lädt+ein ladet+ein laden+ein lud+ein eingeladen einzuladen
+einsteigen = naik (ke kendaraan) | eingestiegen
+fernsehen = menonton televisi | ferngesehen fernzusehen
+mitbringen = membawa serta | mitbringe mitbringst mitbringt mitgebracht mitzubringen
+mitkommen = ikut (datang) | mitgekommen
+mitnehmen = membawa pergi | mitgenommen
+nachsprechen = menirukan (ucapan) | nachgesprochen
+stattfinden = berlangsung | stattgefunden
+teilnehmen = ikut serta | teilgenommen
+umsteigen = pindah (kendaraan) | umgestiegen
+umziehen = pindah rumah | umgezogen
+wiedersehen = bertemu lagi | wiedersieht wiedergesehen
+zurückbekommen = mendapat kembali | zurückzubekommen
+zurückkommen = kembali, pulang | zurückgekommen
+zurückrufen = menelepon balik | zurückgerufen
+spazieren gehen = berjalan-jalan
+spazieren = berjalan-jalan (spazieren gehen)
+`;

@@ -1,0 +1,31 @@
+{
+  "name": "deutsch-journey",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deutsch Journey — platform belajar bahasa Jerman A1 interaktif (10 level, 500 bagian).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check:content": "node --experimental-strip-types scripts/check-content.ts",
+    "check:lexicon": "node --experimental-strip-types scripts/check-lexicon.ts",
+    "check": "npm run check:content && npm run check:lexicon"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
+}

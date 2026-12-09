@@ -1,0 +1,586 @@
+import type { LevelContent } from '../types';
+
+const level: LevelContent = {
+  n: 8,
+  title: ['Familie, Essen & Einkaufen', 'Keluarga, Makanan & Belanja'],
+  icon: '🛒',
+  goal: [
+    'Du sprichst über deine Familie, benutzt Possessivartikel und den Akkusativ und kaufst im Supermarkt, Café und Restaurant ein.',
+    'Kamu membicarakan keluarga, memakai kata kepemilikan dan akusatif, serta berbelanja di supermarket, kafe, dan restoran.',
+  ],
+  topics: [
+    // 1 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Die Familie', 'Keluarga'],
+      explain: [
+        ['Die Eltern sind Vater und Mutter. Die Geschwister sind Brüder und Schwestern.', 'Orang tua (Eltern) adalah ayah dan ibu. Saudara kandung (Geschwister) adalah saudara laki-laki dan perempuan.'],
+        ['Die Großeltern sind Großvater und Großmutter – oft sagt man Opa und Oma.', 'Kakek-nenek disebut Großvater dan Großmutter — sering cukup “Opa” dan “Oma”.'],
+        ['Der Bruder von Vater oder Mutter ist der Onkel, die Schwester ist die Tante.', 'Saudara laki-laki ayah atau ibu adalah paman (Onkel), saudara perempuannya adalah bibi (Tante).'],
+        ['Für „kakak“ und „adik“ gibt es kein eigenes Wort: Man sagt älterer Bruder oder jüngere Schwester.', 'Tidak ada kata khusus untuk “kakak” dan “adik”: gunakan älterer Bruder (kakak laki-laki) atau jüngere Schwester (adik perempuan).'],
+      ],
+      vocab: [
+        ['die Großeltern', 'kakek-nenek'],
+        ['der Opa', 'kakek'],
+        ['die Oma', 'nenek'],
+        ['der Onkel', 'paman'],
+        ['die Tante', 'bibi'],
+        ['die Geschwister', 'saudara kandung'],
+        ['der Cousin', 'sepupu (laki-laki)'],
+        ['das Enkelkind', 'cucu'],
+      ],
+      examples: [
+        ['Meine Großeltern wohnen in Solo.', 'Kakek-nenekku tinggal di Solo.'],
+        ['Ich habe zwei Geschwister.', 'Saya punya dua saudara kandung.'],
+        ['Mein Onkel ist Arzt.', 'Pamanku seorang dokter.'],
+        ['Meine Tante hat drei Kinder.', 'Bibiku punya tiga anak.'],
+        ['Oma kocht sehr gut.', 'Nenek memasak dengan sangat enak.'],
+        ['Mein Cousin spielt Fußball.', 'Sepupuku bermain sepak bola.'],
+      ],
+      text: {
+        title: ['Meine Familie', 'Keluargaku'],
+        lines: [
+          ['Ich heiße Rina und komme aus einer großen Familie.', 'Namaku Rina dan aku berasal dari keluarga besar.'],
+          ['Ich habe einen älteren Bruder und eine jüngere Schwester.', 'Aku punya seorang kakak laki-laki dan seorang adik perempuan.'],
+          ['Meine Großeltern wohnen bei uns. Opa ist 78 und Oma ist 74.', 'Kakek-nenekku tinggal bersama kami. Kakek berumur 78 dan nenek 74.'],
+        ],
+        checks: [
+          ['Rina hat eine jüngere Schwester.', 'Rina punya seorang adik perempuan.', true],
+          ['Die Großeltern wohnen in einer anderen Stadt.', 'Kakek-nenek tinggal di kota lain.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib über deine Familie: Wie viele Geschwister hast du?', 'Tulis tentang keluargamu: berapa saudara kandungmu?'],
+        model: ['Ich habe zwei Geschwister: einen Bruder und eine Schwester.', 'Saya punya dua saudara kandung: satu saudara laki-laki dan satu saudara perempuan.'],
+        keys: [['ich habe', 'ich bin'], ['geschwister', 'bruder', 'schwester', 'einzelkind']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Wer ist die Mutter von deiner Mutter?', 'Siapa ibu dari ibumu?'], o: ['die Oma', 'die Tante', 'die Schwester'] },
+        { t: 'mc', q: ['Wer ist der Bruder von deinem Vater?', 'Siapa saudara laki-laki ayahmu?'], o: ['der Onkel', 'der Opa', 'der Cousin'] },
+        { t: 'mc', q: ['Meine ___ wohnen in Solo.', 'Kakek-nenekku tinggal di Solo.'], o: ['Großeltern', 'Geschwister', 'Eltern'] },
+        { t: 'fill', q: ['Vater und Mutter sind meine ___.', 'Ayah dan ibu adalah orang tuaku.'], a: ['Eltern'] },
+        { t: 'mc', q: ['Das Kind von meinem Sohn ist mein ___.', 'Anak dari anak laki-lakiku adalah cucuku.'], o: ['Enkelkind', 'Cousin', 'Onkel'] },
+      ],
+    },
+    // 2 ─────────────────────────────────────────────────────────────
+    {
+      title: ['mein, dein, Ihr', 'Kata kepemilikan: mein, dein, Ihr'],
+      explain: [
+        ['Mit Possessivartikeln sagt man, wem etwas gehört: mein Buch, dein Handy.', 'Dengan kata kepemilikan kita menyatakan milik siapa sesuatu: mein Buch (bukuku), dein Handy (HP-mu).'],
+        ['Bei femininen Nomen und im Plural kommt ein „-e“ dazu: meine Mutter, meine Eltern.', 'Untuk kata feminin dan jamak ditambah “-e”: meine Mutter, meine Eltern.'],
+        ['Die Endungen sind wie bei „ein/eine“: ein Bruder → mein Bruder, eine Schwester → meine Schwester.', 'Akhirannya seperti “ein/eine”: ein Bruder → mein Bruder, eine Schwester → meine Schwester.'],
+        ['Höflich sagt man „Ihr/Ihre“ mit großem I: Ist das Ihr Koffer?', 'Bentuk sopannya “Ihr/Ihre” dengan huruf I besar: Ist das Ihr Koffer? (Apakah ini koper Anda?)'],
+      ],
+      table: {
+        head: ['', 'maskulin', 'feminin', 'neutral', 'jamak'],
+        speak: [1, 2, 3, 4],
+        rows: [
+          ['ich', 'mein Vater', 'meine Mutter', 'mein Kind', 'meine Eltern'],
+          ['du', 'dein Vater', 'deine Mutter', 'dein Kind', 'deine Eltern'],
+          ['Sie', 'Ihr Vater', 'Ihre Mutter', 'Ihr Kind', 'Ihre Eltern'],
+        ],
+      },
+      vocab: [
+        ['mein', 'milikku (m/n)'],
+        ['meine', 'milikku (f/jamak)'],
+        ['dein', 'milikmu (m/n)'],
+        ['deine', 'milikmu (f/jamak)'],
+        ['Ihr', 'milik Anda (m/n)'],
+        ['Ihre', 'milik Anda (f/jamak)'],
+        ['der Koffer', 'koper'],
+        ['gehören', 'menjadi milik'],
+      ],
+      examples: [
+        ['Das ist mein Bruder.', 'Ini saudara laki-lakiku.'],
+        ['Meine Mutter ist Lehrerin.', 'Ibuku seorang guru.'],
+        ['Ist das dein Handy?', 'Apakah ini HP-mu?'],
+        ['Deine Eltern sind sehr nett.', 'Orang tuamu sangat ramah.'],
+        ['Ist das Ihr Koffer, Herr Lim?', 'Apakah ini koper Anda, Pak Lim?'],
+        ['Wie ist Ihre Telefonnummer?', 'Berapa nomor telepon Anda?'],
+      ],
+      text: {
+        title: ['Am Flughafen', 'Di bandara'],
+        lines: [
+          ['„Entschuldigung, ist das Ihr Koffer?“ – „Nein, mein Koffer ist rot.“', '“Permisi, apakah ini koper Anda?” – “Bukan, koper saya merah.”'],
+          ['„Und ist das Ihre Tasche?“ – „Ja, das ist meine Tasche. Danke!“', '“Dan apakah ini tas Anda?” – “Ya, ini tas saya. Terima kasih!”'],
+          ['„Gern geschehen! Gute Reise!“', '“Sama-sama! Selamat jalan!”'],
+        ],
+        checks: [
+          ['Der Koffer der Person ist rot.', 'Koper orang itu berwarna merah.', true],
+          ['Die Tasche gehört nicht der Person.', 'Tas itu bukan milik orang itu.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Stell zwei Familienmitglieder vor: „Das ist mein …“ und „Das ist meine …“.', 'Perkenalkan dua anggota keluargamu: “Das ist mein …” dan “Das ist meine …”.'],
+        model: ['Das ist mein Vater. Das ist meine Schwester.', 'Ini ayahku. Ini saudara perempuanku.'],
+        keys: [['das ist mein'], ['meine']],
+        min: 6,
+      },
+      drills: [
+        { t: 'mc', q: ['Das ist ___ Mutter.', 'Ini ibuku.'], o: ['meine', 'mein', 'meinen'], e: ['„Mutter“ ist feminin → meine Mutter.', '“Mutter” feminin → meine Mutter.'] },
+        { t: 'mc', q: ['Das ist ___ Bruder.', 'Ini saudara laki-lakiku.'], o: ['mein', 'meine', 'meiner'] },
+        { t: 'mc', q: ['Ist das ___ Handy, Lisa?', 'Apakah ini HP-mu, Lisa?'], o: ['dein', 'deine', 'du'] },
+        { t: 'mc', q: ['Herr Lim, ist das ___ Koffer?', 'Pak Lim, apakah ini koper Anda?'], o: ['Ihr', 'dein', 'Ihre'] },
+        { t: 'fill', q: ['___ Eltern wohnen in Bali. (ich)', 'Orang tuaku tinggal di Bali.'], a: ['Meine'] },
+      ],
+    },
+    // 3 ─────────────────────────────────────────────────────────────
+    {
+      title: ['sein, ihr, unser, euer', 'Kata kepemilikan: sein, ihr, unser, euer'],
+      explain: [
+        ['Für „er“ und „es“ sagt man „sein“: Peter und sein Hund.', 'Untuk er dan es dipakai “sein”: Peter und sein Hund (Peter dan anjingnya).'],
+        ['Für „sie“ (Singular und Plural) sagt man „ihr“: Anna und ihr Mann.', 'Untuk sie (dia perempuan) dan sie (mereka) dipakai “ihr”: Anna und ihr Mann.'],
+        ['Für „wir“ sagt man „unser“, für „ihr“ sagt man „euer“: unser Haus, euer Auto.', 'Untuk wir dipakai “unser”, untuk ihr dipakai “euer”: unser Haus, euer Auto.'],
+        ['Bei feminin und Plural kommt wieder ein „-e“ dazu: seine Frau, unsere Kinder, eure Wohnung.', 'Untuk feminin dan jamak ditambah “-e”: seine Frau, unsere Kinder, eure Wohnung.'],
+      ],
+      table: {
+        head: ['Kata ganti', 'maskulin/netral', 'feminin/jamak'],
+        rows: [
+          ['er / es', 'sein', 'seine'],
+          ['sie', 'ihr', 'ihre'],
+          ['wir', 'unser', 'unsere'],
+          ['ihr', 'euer', 'eure'],
+          ['sie (mereka)', 'ihr', 'ihre'],
+        ],
+      },
+      vocab: [
+        ['seine', 'miliknya (laki-laki; f/jamak)'],
+        ['ihre', 'miliknya (perempuan) / milik mereka'],
+        ['unser', 'milik kami (m/n)'],
+        ['unsere', 'milik kami (f/jamak)'],
+        ['euer', 'milik kalian (m/n)'],
+        ['eure', 'milik kalian (f/jamak)'],
+        ['die Ehefrau', 'istri'],
+        ['der Ehemann', 'suami'],
+      ],
+      examples: [
+        ['Peter und seine Frau wohnen in Bonn.', 'Peter dan istrinya tinggal di Bonn.'],
+        ['Anna und ihr Mann kommen heute.', 'Anna dan suaminya datang hari ini.'],
+        ['Unser Haus ist klein.', 'Rumah kami kecil.'],
+        ['Unsere Kinder gehen zur Schule.', 'Anak-anak kami bersekolah.'],
+        ['Ist das euer Auto?', 'Apakah itu mobil kalian?'],
+        ['Die Kinder und ihre Lehrerin sind im Museum.', 'Anak-anak dan guru mereka ada di museum.'],
+      ],
+      text: {
+        title: ['Familie Schneider', 'Keluarga Schneider'],
+        lines: [
+          ['Herr Schneider ist Polizist. Seine Frau ist Ärztin.', 'Pak Schneider seorang polisi. Istrinya seorang dokter.'],
+          ['Ihre Tochter heißt Mia und ihr Sohn heißt Paul.', 'Putri mereka bernama Mia dan putra mereka bernama Paul.'],
+          ['Mia sagt: „Unser Hund heißt Bruno. Er ist sehr lieb.“', 'Mia berkata: “Anjing kami bernama Bruno. Dia sangat manis.”'],
+        ],
+        checks: [
+          ['Die Frau von Herrn Schneider ist Ärztin.', 'Istri Pak Schneider seorang dokter.', true],
+          ['Der Hund heißt Paul.', 'Anjingnya bernama Paul.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Ergänze: „Das ist Tom und ___ Schwester.“ und „Das ist Lisa und ___ Bruder.“', 'Lengkapi: “Das ist Tom und ___ Schwester.” dan “Das ist Lisa und ___ Bruder.”'],
+        model: ['seine Schwester, ihr Bruder', 'saudara perempuannya (Tom), saudara laki-lakinya (Lisa)'],
+        keys: [['seine schwester'], ['ihr bruder']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Peter und ___ Frau wohnen in Bonn.', 'Peter dan istrinya tinggal di Bonn.'], o: ['seine', 'ihre', 'sein'], e: ['Peter → sein; „Frau“ ist feminin → seine Frau.', 'Peter (laki-laki) → sein; “Frau” feminin → seine Frau.'] },
+        { t: 'mc', q: ['Anna und ___ Mann kommen heute.', 'Anna dan suaminya datang hari ini.'], o: ['ihr', 'sein', 'ihre'] },
+        { t: 'mc', q: ['Wir wohnen hier. Das ist ___ Haus.', 'Kami tinggal di sini. Ini rumah kami.'], o: ['unser', 'unsere', 'euer'] },
+        { t: 'mc', q: ['Kinder, ist das ___ Ball?', 'Anak-anak, apakah itu bola kalian?'], o: ['euer', 'unser', 'sein'] },
+        { t: 'fill', q: ['Die Kinder und ___ Lehrerin sind im Museum.', 'Anak-anak dan guru mereka ada di museum.'], a: ['ihre'] },
+      ],
+    },
+    // 4 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Lebensmittel', 'Bahan makanan'],
+      explain: [
+        ['Wichtige Lebensmittel sind Brot, Reis, Nudeln, Fleisch, Fisch, Obst und Gemüse.', 'Bahan makanan penting: roti, nasi/beras, pasta, daging, ikan, buah, dan sayur.'],
+        ['„Obst“ und „Gemüse“ benutzt man meistens ohne Artikel: Ich esse viel Obst.', '“Obst” (buah-buahan) dan “Gemüse” (sayuran) biasanya tanpa artikel: Ich esse viel Obst.'],
+        ['Mit „mögen“ sagt man, was man gern isst: Ich mag Fisch. Magst du Reis?', 'Dengan “mögen” kita menyatakan makanan kesukaan: Ich mag Fisch. Magst du Reis?'],
+        ['Die Formen von „mögen“: ich mag, du magst, er mag, wir mögen.', 'Bentuk “mögen”: ich mag, du magst, er mag, wir mögen.'],
+      ],
+      vocab: [
+        ['das Brot', 'roti'],
+        ['der Reis', 'nasi, beras'],
+        ['die Nudeln', 'mi, pasta'],
+        ['das Fleisch', 'daging'],
+        ['das Hähnchen', 'ayam (makanan)'],
+        ['das Gemüse', 'sayuran'],
+        ['das Obst', 'buah-buahan'],
+        ['die Kartoffel', 'kentang'],
+      ],
+      examples: [
+        ['Ich esse gern Reis mit Hähnchen.', 'Saya suka makan nasi dengan ayam.'],
+        ['Magst du Fisch?', 'Kamu suka ikan?'],
+        ['Kinder essen gern Nudeln.', 'Anak-anak suka makan mi.'],
+        ['Obst ist gesund.', 'Buah-buahan itu sehat.'],
+        ['Ich esse kein Fleisch.', 'Saya tidak makan daging.'],
+        ['Wir brauchen Kartoffeln und Gemüse.', 'Kita butuh kentang dan sayuran.'],
+      ],
+      text: {
+        title: ['Essen in Deutschland und Indonesien', 'Makanan di Jerman dan Indonesia'],
+        lines: [
+          ['In Indonesien isst man oft Reis – manchmal dreimal am Tag.', 'Di Indonesia orang sering makan nasi — kadang tiga kali sehari.'],
+          ['In Deutschland isst man viel Brot und Kartoffeln.', 'Di Jerman orang banyak makan roti dan kentang.'],
+          ['Mein deutscher Freund mag Nasi Goreng sehr, aber es ist für ihn zu scharf!', 'Teman Jermanku sangat suka nasi goreng, tetapi menurutnya terlalu pedas!'],
+        ],
+        checks: [
+          ['In Deutschland isst man viel Brot.', 'Di Jerman orang banyak makan roti.', true],
+          ['Der deutsche Freund mag kein Nasi Goreng.', 'Teman Jerman itu tidak suka nasi goreng.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Was isst du gern und was nicht gern? Schreib zwei Sätze.', 'Apa makanan yang kamu suka dan tidak suka? Tulis dua kalimat.'],
+        model: ['Ich esse gern Reis und Fisch. Ich esse nicht gern Kartoffeln.', 'Saya suka makan nasi dan ikan. Saya tidak suka makan kentang.'],
+        keys: [['esse gern', 'mag'], ['nicht gern', 'kein', 'keine']],
+        min: 6,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich ___ Fisch. (mögen)', 'Saya suka ikan.'], o: ['mag', 'mögen', 'magst'] },
+        { t: 'mc', q: ['___ du Reis? (mögen)', 'Kamu suka nasi?'], o: ['Magst', 'Mag', 'Mögt'] },
+        { t: 'mc', q: ['Was ist kein Gemüse?', 'Mana yang bukan sayuran?'], o: ['der Apfel', 'die Kartoffel', 'die Karotte'], e: ['Ein Apfel ist Obst.', 'Apel termasuk buah-buahan (Obst).'] },
+        { t: 'mc', q: ['Ich bin Vegetarier. Ich esse kein ___.', 'Saya vegetarian. Saya tidak makan daging.'], o: ['Fleisch', 'Gemüse', 'Obst'] },
+        { t: 'fill', q: ['___ ist gesund. (buah-buahan)', 'Buah-buahan itu sehat.'], a: ['Obst'] },
+      ],
+    },
+    // 5 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Getränke und im Café', 'Minuman dan di kafe'],
+      explain: [
+        ['Im Café bestellt man mit „Ich nehme …“ oder „Ich hätte gern …“.', 'Di kafe kita memesan dengan “Ich nehme …” atau “Ich hätte gern …”.'],
+        ['Die Bedienung fragt: „Was möchten Sie trinken?“', 'Pelayan bertanya: “Was möchten Sie trinken?” (Anda mau minum apa?)'],
+        ['Getränke bestellt man oft mit einer Menge: eine Tasse Kaffee, ein Glas Wasser, eine Flasche Saft.', 'Minuman sering dipesan dengan takarannya: secangkir kopi, segelas air, sebotol jus.'],
+        ['Kaffee trinkt man mit Milch und Zucker oder schwarz.', 'Kopi bisa diminum dengan susu dan gula, atau hitam (schwarz).'],
+      ],
+      vocab: [
+        ['der Kaffee', 'kopi'],
+        ['der Saft', 'jus'],
+        ['die Tasse', 'cangkir'],
+        ['das Glas', 'gelas'],
+        ['die Flasche', 'botol'],
+        ['der Zucker', 'gula'],
+        ['der Kuchen', 'kue'],
+        ['das Getränk', 'minuman'],
+      ],
+      examples: [
+        ['Ich nehme eine Tasse Kaffee.', 'Saya pesan secangkir kopi.'],
+        ['Ein Glas Wasser, bitte.', 'Segelas air putih, tolong.'],
+        ['Möchten Sie Milch und Zucker?', 'Anda mau susu dan gula?'],
+        ['Ich trinke den Kaffee schwarz.', 'Saya minum kopi hitam.'],
+        ['Der Kuchen ist sehr lecker.', 'Kuenya sangat enak.'],
+        ['Was möchten Sie trinken?', 'Anda mau minum apa?'],
+      ],
+      text: {
+        title: ['Im Café Sonne', 'Di Kafe Sonne'],
+        lines: [
+          ['Kellnerin: „Guten Tag! Was möchten Sie?“', 'Pelayan: “Selamat siang! Anda mau pesan apa?”'],
+          ['Gast: „Ich hätte gern einen Tee mit Zitrone und ein Stück Schokoladenkuchen.“', 'Tamu: “Saya mau teh dengan lemon dan sepotong kue cokelat.”'],
+          ['Kellnerin: „Gern. Der Tee kommt sofort.“', 'Pelayan: “Baik. Tehnya segera datang.”'],
+        ],
+        checks: [
+          ['Der Gast bestellt einen Kaffee.', 'Tamu itu memesan kopi.', false],
+          ['Der Gast möchte Schokoladenkuchen.', 'Tamu itu ingin kue cokelat.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Bestell im Café ein Getränk und ein Stück Kuchen.', 'Pesanlah satu minuman dan sepotong kue di kafe.'],
+        model: ['Ich hätte gern einen Kaffee und ein Stück Kuchen, bitte.', 'Saya mau satu kopi dan sepotong kue, tolong.'],
+        keys: [['ich hätte gern', 'ich nehme', 'ich möchte'], ['kuchen']],
+        min: 5,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich nehme eine ___ Kaffee.', 'Saya pesan secangkir kopi.'], o: ['Tasse', 'Flasche', 'Teller'] },
+        { t: 'mc', q: ['Ein ___ Wasser, bitte.', 'Segelas air putih, tolong.'], o: ['Glas', 'Tasse', 'Stück'] },
+        { t: 'mc', q: ['Was sagt man höflich im Café?', 'Apa yang diucapkan dengan sopan di kafe?'], o: ['Ich hätte gern einen Tee.', 'Ich habe Tee.', 'Gib mir Tee!'] },
+        { t: 'fill', q: ['Möchten Sie Milch und ___? (gula)', 'Anda mau susu dan gula?'], a: ['Zucker'] },
+        { t: 'mc', q: ['Der Kuchen ist sehr ___.', 'Kuenya sangat enak.'], o: ['lecker', 'müde', 'durstig'] },
+      ],
+    },
+    // 6 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Der Akkusativ', 'Akusatif (objek)'],
+      explain: [
+        ['Das Objekt im Satz steht oft im Akkusativ: Ich kaufe einen Apfel.', 'Objek dalam kalimat sering berbentuk akusatif: Ich kaufe einen Apfel.'],
+        ['Nur maskuline Artikel ändern sich: der → den, ein → einen, kein → keinen.', 'Hanya artikel maskulin yang berubah: der → den, ein → einen, kein → keinen.'],
+        ['Feminin, neutral und Plural bleiben gleich: die Banane, das Brot, die Äpfel.', 'Feminin, netral, dan jamak tetap sama: die Banane, das Brot, die Äpfel.'],
+        ['Typische Verben mit Akkusativ: haben, kaufen, möchten, nehmen, brauchen, essen, trinken.', 'Kata kerja yang umum dengan akusatif: haben, kaufen, möchten, nehmen, brauchen, essen, trinken.'],
+      ],
+      table: {
+        head: ['', 'Nominativ', 'Akkusativ'],
+        speak: [1, 2],
+        rows: [
+          ['maskulin', 'der / ein Apfel', 'den / einen Apfel'],
+          ['feminin', 'die / eine Banane', 'die / eine Banane'],
+          ['neutral', 'das / ein Brot', 'das / ein Brot'],
+          ['jamak', 'die Äpfel', 'die Äpfel'],
+        ],
+      },
+      vocab: [
+        ['den', 'artikel tentu akusatif (m)'],
+        ['einen', 'artikel tak tentu akusatif (m)'],
+        ['keinen', 'tidak/bukan, akusatif (m)'],
+        ['der Löffel', 'sendok'],
+        ['die Gabel', 'garpu'],
+        ['das Messer', 'pisau'],
+        ['der Teller', 'piring'],
+        ['das Objekt', 'objek'],
+      ],
+      examples: [
+        ['Ich kaufe einen Apfel.', 'Saya membeli sebuah apel.'],
+        ['Ich brauche einen Löffel.', 'Saya butuh sendok.'],
+        ['Er nimmt den Fisch.', 'Dia memilih ikan itu.'],
+        ['Wir haben keinen Tisch.', 'Kami tidak punya meja.'],
+        ['Sie möchte eine Banane.', 'Dia ingin sebuah pisang.'],
+        ['Hast du ein Messer?', 'Kamu punya pisau?'],
+      ],
+      text: {
+        title: ['Der Tisch ist gedeckt', 'Meja sudah ditata'],
+        lines: [
+          ['Lea deckt den Tisch für das Abendessen.', 'Lea menata meja untuk makan malam.'],
+          ['Jeder bekommt einen Teller, eine Gabel und ein Messer.', 'Setiap orang mendapat piring, garpu, dan pisau.'],
+          ['Aber Opa braucht noch einen Löffel für die Suppe.', 'Tetapi kakek masih butuh sendok untuk supnya.'],
+        ],
+        checks: [
+          ['Lea deckt den Tisch für das Frühstück.', 'Lea menata meja untuk sarapan.', false],
+          ['Opa braucht einen Löffel.', 'Kakek butuh sendok.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib zwei Sätze mit Akkusativ: Ich brauche … (sendok). Ich kaufe … (apel).', 'Tulis dua kalimat akusatif: Ich brauche … (sendok). Ich kaufe … (apel).'],
+        model: ['Ich brauche einen Löffel. Ich kaufe einen Apfel.', 'Saya butuh sendok. Saya membeli sebuah apel.'],
+        keys: [['einen löffel', 'den löffel'], ['einen apfel', 'den apfel', 'äpfel']],
+        min: 6,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich kaufe ___ Apfel.', 'Saya membeli sebuah apel.'], o: ['einen', 'ein', 'eine'], e: ['der Apfel → Akkusativ: einen Apfel.', 'der Apfel → akusatif: einen Apfel.'] },
+        { t: 'mc', q: ['Er nimmt ___ Fisch.', 'Dia memilih ikan itu.'], o: ['den', 'der', 'dem'] },
+        { t: 'mc', q: ['Ich möchte ___ Banane.', 'Saya ingin sebuah pisang.'], o: ['eine', 'einen', 'ein'], e: ['Feminin bleibt gleich: eine Banane.', 'Feminin tidak berubah: eine Banane.'] },
+        { t: 'mc', q: ['Wir haben ___ Tisch.', 'Kami tidak punya meja.'], o: ['keinen', 'kein', 'keine'] },
+        { t: 'fill', q: ['Ich brauche ___ Löffel. (sebuah)', 'Saya butuh sebuah sendok.'], a: ['einen'] },
+      ],
+    },
+    // 7 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Preise und große Zahlen', 'Harga dan angka besar'],
+      explain: [
+        ['Preise sagt man so: 2,50 € = zwei Euro fünfzig.', 'Harga diucapkan begini: 2,50 € = zwei Euro fünfzig.'],
+        ['Im Deutschen schreibt man ein Komma statt eines Punktes: 3,99 €.', 'Dalam bahasa Jerman, desimal ditulis dengan koma: 3,99 €.'],
+        ['Große Zahlen: hundert (100), zweihundert (200), tausend (1000).', 'Angka besar: hundert (100), zweihundert (200), tausend (1000).'],
+        ['Man fragt: „Was kostet das?“ oder „Wie viel kostet das?“', 'Pertanyaannya: “Was kostet das?” atau “Wie viel kostet das?”'],
+      ],
+      table: {
+        head: ['Tulisan', 'Diucapkan'],
+        speak: [1],
+        rows: [
+          ['0,99 €', 'neunundneunzig Cent'],
+          ['1,50 €', 'ein Euro fünfzig'],
+          ['12,80 €', 'zwölf Euro achtzig'],
+          ['250 €', 'zweihundertfünfzig Euro'],
+          ['1.200 €', 'tausendzweihundert Euro'],
+        ],
+      },
+      vocab: [
+        ['der Euro', 'euro'],
+        ['der Cent', 'sen'],
+        ['tausend', 'seribu'],
+        ['zweihundert', 'dua ratus'],
+        ['das Angebot', 'promo, penawaran'],
+        ['günstig', 'murah, terjangkau'],
+        ['insgesamt', 'semuanya, total'],
+        ['die Kasse', 'kasir'],
+      ],
+      examples: [
+        ['Was kostet das Brot?', 'Berapa harga roti itu?'],
+        ['Das macht drei Euro zwanzig.', 'Semuanya tiga euro dua puluh sen.'],
+        ['Die Schuhe kosten neunundvierzig Euro.', 'Sepatu itu harganya empat puluh sembilan euro.'],
+        ['Der Laptop kostet tausend Euro.', 'Laptop itu harganya seribu euro.'],
+        ['Die Äpfel sind heute im Angebot.', 'Hari ini apel sedang promo.'],
+        ['Insgesamt sind das zwölf Euro.', 'Totalnya dua belas euro.'],
+      ],
+      text: {
+        title: ['An der Kasse', 'Di kasir'],
+        lines: [
+          ['„Das macht insgesamt 17,40 Euro.“', '“Totalnya 17,40 euro.”'],
+          ['„Hier sind 20 Euro.“ – „Danke, und 2,60 Euro zurück.“', '“Ini 20 euro.” – “Terima kasih, dan kembaliannya 2,60 euro.”'],
+          ['„Möchten Sie eine Tüte?“ – „Nein, danke. Ich habe eine Tasche.“', '“Anda mau kantong belanja?” – “Tidak, terima kasih. Saya bawa tas.”'],
+        ],
+        checks: [
+          ['Alles kostet 17,40 Euro.', 'Semuanya seharga 17,40 euro.', true],
+          ['Die Person möchte eine Tüte.', 'Orang itu ingin kantong belanja.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib die Preise als Wörter: 4,50 € und 120 €.', 'Tulis harga ini dengan kata: 4,50 € dan 120 €.'],
+        model: ['vier Euro fünfzig, hundertzwanzig Euro', 'empat euro lima puluh sen, seratus dua puluh euro'],
+        keys: [['vier euro fünfzig'], ['hundertzwanzig']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Wie sagt man „2,50 €“?', 'Bagaimana mengucapkan “2,50 €”?'], o: ['zwei Euro fünfzig', 'zwei Komma fünf Euro', 'fünfzig Euro zwei'] },
+        { t: 'mc', q: ['Welche Zahl ist „tausend“?', 'Angka berapakah “tausend”?'], o: ['1000', '100', '10.000'] },
+        { t: 'mc', q: ['Was ___ die Jacke?', 'Berapa harga jaket itu?'], o: ['kostet', 'kosten', 'kostest'] },
+        { t: 'fill', q: ['Das ___ fünf Euro, bitte. (semuanya)', 'Semuanya lima euro.'], a: ['macht', 'kostet'] },
+        { t: 'mc', q: ['Wie schreibt man den Preis in Deutschland?', 'Bagaimana harga ditulis di Jerman?'], o: ['3,99 €', '3.99 €', '€ 3-99'] },
+      ],
+    },
+    // 8 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Im Supermarkt: Mengen', 'Di supermarket: takaran'],
+      explain: [
+        ['Im Supermarkt kauft man Mengen: ein Kilo Äpfel, eine Flasche Milch, eine Packung Reis.', 'Di supermarket kita membeli dengan takaran: ein Kilo Äpfel, eine Flasche Milch, eine Packung Reis.'],
+        ['Nach der Menge steht das Nomen ohne Artikel: ein Liter Milch.', 'Setelah takaran, kata benda ditulis tanpa artikel: ein Liter Milch.'],
+        ['Gramm und Kilo bleiben im Plural gleich: 200 Gramm Käse, zwei Kilo Kartoffeln.', 'Gramm dan Kilo tidak berubah dalam jamak: 200 Gramm Käse, zwei Kilo Kartoffeln.'],
+        ['Im Geschäft fragt man: „Wo finde ich …?“', 'Di toko kita bertanya: “Wo finde ich …?” (Di mana saya bisa menemukan …?)'],
+      ],
+      vocab: [
+        ['das Kilo', 'kilo'],
+        ['das Gramm', 'gram'],
+        ['der Liter', 'liter'],
+        ['die Packung', 'bungkus, kemasan'],
+        ['die Dose', 'kaleng'],
+        ['das Stück', 'potong, buah'],
+        ['die Eier', 'telur-telur'],
+        ['der Einkaufszettel', 'daftar belanja'],
+      ],
+      examples: [
+        ['Ich kaufe ein Kilo Tomaten.', 'Saya membeli satu kilo tomat.'],
+        ['Wir brauchen einen Liter Milch.', 'Kita butuh satu liter susu.'],
+        ['Zweihundert Gramm Käse, bitte.', 'Dua ratus gram keju, tolong.'],
+        ['Eine Packung Reis kostet zwei Euro.', 'Sebungkus beras harganya dua euro.'],
+        ['Wo finde ich die Eier?', 'Di mana saya bisa menemukan telur?'],
+        ['Hier ist mein Einkaufszettel.', 'Ini daftar belanjaku.'],
+      ],
+      text: {
+        title: ['Der Einkaufszettel', 'Daftar belanja'],
+        lines: [
+          ['Für das Wochenende brauchen wir ein Kilo Kartoffeln, sechs Eier und zwei Liter Milch.', 'Untuk akhir pekan kita butuh satu kilo kentang, enam butir telur, dan dua liter susu.'],
+          ['Dazu kommen eine Dose Tomaten und eine Packung Nudeln.', 'Ditambah sekaleng tomat dan sebungkus pasta.'],
+          ['Und bitte nicht vergessen: 300 Gramm Käse!', 'Dan tolong jangan lupa: 300 gram keju!'],
+        ],
+        checks: [
+          ['Sie brauchen zwei Liter Milch.', 'Mereka butuh dua liter susu.', true],
+          ['Sie brauchen zwölf Eier.', 'Mereka butuh dua belas telur.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Schreib einen Einkaufszettel mit drei Mengen (z. B. ein Kilo …).', 'Tulis daftar belanja dengan tiga takaran (mis. ein Kilo …).'],
+        model: ['ein Kilo Äpfel, eine Flasche Wasser, 200 Gramm Käse', 'satu kilo apel, sebotol air, 200 gram keju'],
+        keys: [['kilo', 'liter', 'gramm', 'packung', 'flasche', 'dose', 'stück']],
+        min: 5,
+      },
+      drills: [
+        { t: 'mc', q: ['Ich kaufe eine ___ Milch.', 'Saya membeli sebotol susu.'], o: ['Flasche', 'Kilo', 'Stück'] },
+        { t: 'mc', q: ['Zweihundert ___ Käse, bitte.', 'Dua ratus gram keju, tolong.'], o: ['Gramm', 'Gramme', 'Liter'], e: ['Gramm bleibt im Plural gleich.', '“Gramm” tidak berubah dalam bentuk jamak.'] },
+        { t: 'mc', q: ['Eine ___ Tomaten kostet 99 Cent.', 'Sekaleng tomat harganya 99 sen.'], o: ['Dose', 'Liter', 'Glas'] },
+        { t: 'fill', q: ['Wir brauchen einen ___ Milch. (liter)', 'Kita butuh satu liter susu.'], a: ['Liter'] },
+        { t: 'mc', q: ['Was ist richtig?', 'Mana yang benar?'], o: ['ein Kilo Äpfel', 'ein Kilo die Äpfel', 'ein Kilos Äpfel'] },
+      ],
+    },
+    // 9 ─────────────────────────────────────────────────────────────
+    {
+      title: ['Kleidung und Farben', 'Pakaian dan warna'],
+      explain: [
+        ['Wichtige Kleidung: die Hose, das Hemd, das T-Shirt, das Kleid, der Pullover, die Schuhe.', 'Pakaian penting: celana, kemeja, kaus, gaun, sweter, sepatu.'],
+        ['Farben: rot, blau, grün, gelb, schwarz, weiß, grau, braun.', 'Warna: merah, biru, hijau, kuning, hitam, putih, abu-abu, cokelat.'],
+        ['Im Geschäft fragt die Verkäuferin: „Welche Größe haben Sie?“', 'Di toko, pramuniaga bertanya: “Welche Größe haben Sie?” (Ukuran Anda berapa?)'],
+        ['Zum Anprobieren fragt man: „Kann ich das anprobieren?“', 'Untuk mencoba pakaian: “Kann ich das anprobieren?”'],
+      ],
+      vocab: [
+        ['die Hose', 'celana'],
+        ['das Hemd', 'kemeja'],
+        ['das Kleid', 'gaun'],
+        ['der Pullover', 'sweter'],
+        ['die Schuhe', 'sepatu'],
+        ['rot', 'merah'],
+        ['schwarz', 'hitam'],
+        ['die Größe', 'ukuran'],
+      ],
+      examples: [
+        ['Ich suche eine schwarze Hose.', 'Saya mencari celana hitam.'],
+        ['Das Kleid ist rot.', 'Gaun itu merah.'],
+        ['Welche Größe haben Sie?', 'Ukuran Anda berapa?'],
+        ['Kann ich das Hemd anprobieren?', 'Bolehkah saya mencoba kemeja ini?'],
+        ['Die Schuhe sind zu klein.', 'Sepatunya terlalu kecil.'],
+        ['Der Pullover ist warm.', 'Sweter itu hangat.'],
+      ],
+      text: {
+        title: ['Im Kleidungsgeschäft', 'Di toko pakaian'],
+        lines: [
+          ['„Kann ich Ihnen helfen?“ – „Ja, ich suche einen Pullover.“', '“Ada yang bisa saya bantu?” – “Ya, saya mencari sweter.”'],
+          ['„Welche Farbe möchten Sie?“ – „Blau oder grau, Größe M.“', '“Anda mau warna apa?” – “Biru atau abu-abu, ukuran M.”'],
+          ['„Der blaue Pullover kostet 39 Euro. Die Kabine ist dort.“', '“Sweter biru harganya 39 euro. Kamar pasnya di sana.”'],
+        ],
+        checks: [
+          ['Die Person sucht einen Pullover.', 'Orang itu mencari sweter.', true],
+          ['Die Person braucht Größe L.', 'Orang itu butuh ukuran L.', false],
+        ],
+      },
+      writing: {
+        prompt: ['Was trägst du heute? Schreib einen Satz mit Farben.', 'Apa yang kamu pakai hari ini? Tulis satu kalimat dengan warna.'],
+        model: ['Heute trage ich eine blaue Hose und ein weißes T-Shirt.', 'Hari ini saya memakai celana biru dan kaus putih.'],
+        keys: [['trage'], ['rot', 'blau', 'grün', 'gelb', 'schwarz', 'weiß', 'grau', 'braun']],
+        min: 4,
+      },
+      drills: [
+        { t: 'mc', q: ['Die Schuhe sind zu ___. Ich brauche Größe 42.', 'Sepatunya terlalu kecil. Saya butuh ukuran 42.'], o: ['klein', 'rot', 'warm'] },
+        { t: 'mc', q: ['Welche ___ haben Sie? – M.', 'Ukuran Anda berapa? – M.'], o: ['Größe', 'Farbe', 'Hose'] },
+        { t: 'mc', q: ['Kann ich das Kleid ___?', 'Bolehkah saya mencoba gaun ini?'], o: ['anprobieren', 'probieren an', 'anprobiere'] },
+        { t: 'mc', q: ['Welche Farbe hat Schnee?', 'Salju berwarna apa?'], o: ['weiß', 'schwarz', 'grün'] },
+        { t: 'fill', q: ['Das Kleid ist nicht rot, es ist ___. (hitam)', 'Gaun itu bukan merah, tetapi hitam.'], a: ['schwarz'] },
+      ],
+    },
+    // 10 ────────────────────────────────────────────────────────────
+    {
+      title: ['Im Restaurant', 'Di restoran'],
+      explain: [
+        ['Im Restaurant fragt man nach der Speisekarte: „Die Speisekarte, bitte.“', 'Di restoran kita meminta menu: “Die Speisekarte, bitte.”'],
+        ['Man bestellt mit „Ich nehme …“ oder „Ich hätte gern …“.', 'Kita memesan dengan “Ich nehme …” atau “Ich hätte gern …”.'],
+        ['Zum Bezahlen sagt man: „Die Rechnung, bitte.“ oder „Ich möchte bezahlen.“', 'Untuk membayar: “Die Rechnung, bitte.” atau “Ich möchte bezahlen.”'],
+        ['Die Bedienung fragt oft: „Zusammen oder getrennt?“', 'Pelayan sering bertanya: “Zusammen oder getrennt?” (Dibayar bersama atau terpisah?)'],
+        ['Trinkgeld ist üblich, etwa fünf bis zehn Prozent. „Stimmt so!“ heißt: Der Rest ist für Sie.', 'Tip sudah biasa, sekitar 5–10 persen. “Stimmt so!” artinya: kembaliannya untuk Anda.'],
+      ],
+      vocab: [
+        ['die Speisekarte', 'menu'],
+        ['bestellen', 'memesan'],
+        ['die Rechnung', 'tagihan, bon'],
+        ['bezahlen', 'membayar'],
+        ['getrennt', 'terpisah'],
+        ['das Trinkgeld', 'uang tip'],
+        ['die Vorspeise', 'hidangan pembuka'],
+        ['das Hauptgericht', 'hidangan utama'],
+      ],
+      examples: [
+        ['Die Speisekarte, bitte.', 'Menunya, tolong.'],
+        ['Ich nehme die Suppe als Vorspeise.', 'Saya pesan sup sebagai hidangan pembuka.'],
+        ['Was empfehlen Sie?', 'Apa yang Anda rekomendasikan?'],
+        ['Die Rechnung, bitte!', 'Minta bonnya!'],
+        ['Zusammen oder getrennt?', 'Dibayar bersama atau terpisah?'],
+        ['Zwanzig Euro, stimmt so!', 'Dua puluh euro, kembaliannya ambil saja!'],
+      ],
+      text: {
+        title: ['Abendessen im Restaurant', 'Makan malam di restoran'],
+        lines: [
+          ['Familie Lim bestellt zwei Suppen als Vorspeise und dann Fisch und Hähnchen.', 'Keluarga Lim memesan dua sup sebagai pembuka, lalu ikan dan ayam.'],
+          ['Zum Trinken nehmen sie Wasser und einen Apfelsaft.', 'Untuk minum mereka memesan air putih dan jus apel.'],
+          ['Am Ende sagt Herr Lim: „Die Rechnung, bitte. Wir zahlen zusammen.“', 'Di akhir Pak Lim berkata: “Bonnya, tolong. Kami bayar bersama.”'],
+        ],
+        checks: [
+          ['Familie Lim bezahlt getrennt.', 'Keluarga Lim membayar terpisah.', false],
+          ['Sie bestellen zwei Suppen.', 'Mereka memesan dua sup.', true],
+        ],
+      },
+      writing: {
+        prompt: ['Du möchtest im Restaurant bezahlen. Was sagst du?', 'Kamu ingin membayar di restoran. Apa yang kamu katakan?'],
+        model: ['Die Rechnung, bitte. Ich möchte bezahlen.', 'Bonnya, tolong. Saya ingin membayar.'],
+        keys: [['rechnung', 'bezahlen', 'zahlen']],
+        min: 3,
+      },
+      drills: [
+        { t: 'mc', q: ['Du möchtest bezahlen. Was sagst du?', 'Kamu ingin membayar. Apa yang kamu katakan?'], o: ['Die Rechnung, bitte.', 'Die Speisekarte, bitte.', 'Guten Appetit!'] },
+        { t: 'mc', q: ['Zusammen oder ___?', 'Dibayar bersama atau terpisah?'], o: ['getrennt', 'allein', 'später'] },
+        { t: 'mc', q: ['Ich ___ die Suppe. (nehmen)', 'Saya pesan supnya.'], o: ['nehme', 'nimmst', 'nimmt'] },
+        { t: 'fill', q: ['Die ___, bitte. Ich möchte bestellen. (menu)', 'Menunya, tolong. Saya mau memesan.'], a: ['Speisekarte'] },
+        { t: 'mc', q: ['Was bedeutet „Stimmt so!“?', 'Apa arti “Stimmt so!”?'], o: ['Kembaliannya ambil saja!', 'Itu salah!', 'Saya belum selesai!'], ol: 'id' },
+      ],
+    },
+  ],
+};
+
+export default level;
